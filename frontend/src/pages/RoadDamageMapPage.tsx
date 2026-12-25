@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+﻿import React, { useEffect, useMemo, useState } from 'react';
 import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet';
 import { MapPin, RefreshCw } from 'lucide-react';
+import { PageTransition } from '../components/ui/PageTransition';
 import { DetectionModal } from '../components/DetectionModal';
 import { SeverityBadge } from '../components/SeverityBadge';
 import { getDetection, listDetections, mediaUrl } from '../services/api';
@@ -69,7 +70,8 @@ export default function RoadDamageMapPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <PageTransition>
+      <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 flex-wrap">
           <span className="text-xs text-slate-400">Filter severity:</span>
@@ -80,7 +82,7 @@ export default function RoadDamageMapPage() {
               className={`px-2.5 py-1 rounded text-xs capitalize border transition-colors ${
                 severityFilter === lvl
                   ? 'border-cyan-400/60 bg-cyan-500/15 text-cyan-300'
-                  : 'border-[#1a323b] bg-[#071014] text-slate-400 hover:text-white'
+                  : 'border-[#27272f] bg-[#111115] text-slate-400 hover:text-white'
               }`}
             >
               {lvl}
@@ -130,7 +132,7 @@ export default function RoadDamageMapPage() {
                         <img
                           src={mediaUrl(r.annotated_media_url || r.original_media_url)}
                           alt={r.original_filename}
-                          className="w-full h-24 object-cover rounded border border-[#1a323b]"
+                          className="w-full h-24 object-cover rounded border border-[#27272f]"
                         />
                       )}
                       <div>
@@ -156,7 +158,7 @@ export default function RoadDamageMapPage() {
               ))}
             </MapContainer>
             {!loading && mapped.length === 0 && (
-              <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm z-[400] p-3.5 rounded-lg bg-[#071014]/95 border border-[#1a323b] text-xs text-slate-300 shadow-xl">
+              <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm z-[400] p-3.5 rounded-lg bg-[#111115]/95 border border-[#27272f] text-xs text-slate-300 shadow-xl">
                 No detections have GPS coordinates yet. Upload an image with EXIF GPS, enable browser GPS, or tag a record from the sidebar to plot markers on this map.
               </div>
             )}
@@ -170,7 +172,7 @@ export default function RoadDamageMapPage() {
               Unmapped Records ({unmapped.length})
             </h3>
           </div>
-          <div className="flex-1 overflow-y-auto divide-y divide-[#1a323b]">
+          <div className="flex-1 overflow-y-auto divide-y divide-[#27272f]">
             {unmapped.length === 0 ? (
               <p className="p-4 text-xs text-slate-500">All recorded detections have GPS coordinates assigned.</p>
             ) : (
@@ -178,14 +180,14 @@ export default function RoadDamageMapPage() {
                 <button
                   key={r.id}
                   onClick={() => openDetail(r.id)}
-                  className="w-full text-left p-3 hover:bg-[#0b161b] transition-colors space-y-1"
+                  className="w-full text-left p-3 hover:bg-[#16161d] transition-colors space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs font-medium text-white truncate">{r.original_filename}</p>
                     <SeverityBadge severity={r.severity} />
                   </div>
                   <p className="text-[11px] text-slate-400">
-                    {r.source_type.toUpperCase()} · {r.num_detections} box(es) · Click to assign GPS
+                    {r.source_type.toUpperCase()} Â· {r.num_detections} box(es) Â· Click to assign GPS
                   </p>
                 </button>
               ))
@@ -205,5 +207,6 @@ export default function RoadDamageMapPage() {
         />
       )}
     </div>
+    </PageTransition>
   );
 }

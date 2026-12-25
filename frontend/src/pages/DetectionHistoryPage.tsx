@@ -1,5 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+﻿import React, { useCallback, useEffect, useState } from 'react';
 import { Eye, Film, MapPin, Search, Trash2 } from 'lucide-react';
+import { PageTransition } from '../components/ui/PageTransition';
+import { TableSkeleton } from '../components/ui/Skeleton';
 import { DetectionModal } from '../components/DetectionModal';
 import { SeverityBadge } from '../components/SeverityBadge';
 import { deleteDetection, getDetection, listDetections, mediaUrl } from '../services/api';
@@ -64,7 +66,8 @@ export default function DetectionHistoryPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <PageTransition>
+      <div className="space-y-5">
       {/* Filters */}
       <div className="panel p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <div className="relative lg:col-span-2">
@@ -104,7 +107,7 @@ export default function DetectionHistoryPage() {
               key={st}
               onClick={() => setStatus(st)}
               className={`px-2.5 py-1 rounded border capitalize transition-colors ${
-                status === st ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-300' : 'border-[#1a323b] bg-[#071014] text-slate-400 hover:text-white'
+                status === st ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-300' : 'border-[#27272f] bg-[#111115] text-slate-400 hover:text-white'
               }`}
             >
               {st.replace('_', ' ')}
@@ -121,7 +124,7 @@ export default function DetectionHistoryPage() {
       <div className="panel overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
-            <thead className="bg-[#0b161b] text-slate-400 uppercase text-[10px] tracking-wider">
+            <thead className="bg-[#16161d] text-slate-400 uppercase text-[10px] tracking-wider">
               <tr>
                 <th className="px-4 py-3 text-left">Media</th>
                 <th className="px-4 py-3 text-left">File &amp; Timestamp</th>
@@ -133,10 +136,12 @@ export default function DetectionHistoryPage() {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1a323b]">
+            <tbody className="divide-y divide-[#27272f]">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-slate-500">Loading detection history...</td>
+                  <td colSpan={8} className="p-0">
+                    <TableSkeleton rows={5} />
+                  </td>
                 </tr>
               ) : items.length === 0 ? (
                 <tr>
@@ -146,17 +151,17 @@ export default function DetectionHistoryPage() {
                 </tr>
               ) : (
                 items.map((r) => (
-                  <tr key={r.id} className="hover:bg-[#0b161b]/70 transition-colors">
+                  <tr key={r.id} className="hover:bg-[#16161d]/70 transition-colors">
                     <td className="px-4 py-2.5">
                       {r.source_type === 'video' ? (
-                        <div className="w-16 h-11 rounded border border-[#1a323b] bg-[#04090b] flex items-center justify-center">
+                        <div className="w-16 h-11 rounded border border-[#27272f] bg-[#09090b] flex items-center justify-center">
                           <Film className="w-4 h-4 text-cyan-400" />
                         </div>
                       ) : (
                         <img
                           src={mediaUrl(r.annotated_media_url || r.original_media_url)}
                           alt={r.original_filename}
-                          className="w-16 h-11 object-cover rounded border border-[#1a323b] bg-black"
+                          className="w-16 h-11 object-cover rounded border border-[#27272f] bg-black"
                         />
                       )}
                     </td>
@@ -167,7 +172,7 @@ export default function DetectionHistoryPage() {
                     <td className="px-4 py-2.5 uppercase font-mono text-[10px] text-slate-300">{r.source_type}</td>
                     <td className="px-4 py-2.5 font-mono text-cyan-300">{r.num_detections}</td>
                     <td className="px-4 py-2.5 font-mono text-slate-200">
-                      {r.max_confidence != null ? `${(r.max_confidence * 100).toFixed(1)}%` : '—'}
+                      {r.max_confidence != null ? `${(r.max_confidence * 100).toFixed(1)}%` : 'â€”'}
                     </td>
                     <td className="px-4 py-2.5"><SeverityBadge severity={r.severity} /></td>
                     <td className="px-4 py-2.5">
@@ -213,5 +218,6 @@ export default function DetectionHistoryPage() {
         />
       )}
     </div>
+    </PageTransition>
   );
 }

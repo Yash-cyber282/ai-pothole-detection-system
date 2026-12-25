@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -12,7 +12,9 @@ import {
   RotateCcw,
   Upload,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { LocationPicker } from '../components/LocationPicker';
+import { PageTransition } from '../components/ui/PageTransition';
 import { SeverityBadge } from '../components/SeverityBadge';
 import { detectImage, detectStereo, mediaUrl, reportDownloadUrl } from '../services/api';
 import type { DetectionRecord, LocationInput } from '../types';
@@ -115,10 +117,11 @@ export default function ImageAnalysisPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <PageTransition>
+      <div className="space-y-6">
       {/* Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="inline-flex rounded-lg border border-[#1a323b] bg-[#071014] p-1">
+        <div className="inline-flex rounded-lg border border-[#27272f] bg-[#111115] p-1">
           <button
             onClick={() => { setMode('single'); setResult(null); setError(null); }}
             className={`px-3.5 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
@@ -164,7 +167,7 @@ export default function ImageAnalysisPage() {
               className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${
                 dragging
                   ? 'border-cyan-400 bg-cyan-500/10'
-                  : 'border-[#1a323b] bg-[#04090b]/60 hover:border-cyan-500/50'
+                  : 'border-[#27272f] bg-[#09090b]/60 hover:border-cyan-500/50'
               }`}
             >
               <input
@@ -178,10 +181,17 @@ export default function ImageAnalysisPage() {
                 }}
               />
               {singlePreview ? (
-                <div className="space-y-3">
-                  <img src={singlePreview} alt="Preview" className="max-h-72 mx-auto rounded-lg border border-[#1a323b] object-contain" />
+                <div className="relative space-y-3 overflow-hidden rounded-lg">
+                  {loading && (
+                    <motion.div
+                      animate={{ y: ['-100%', '220%'] }}
+                      transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-transparent via-cyan-400/30 to-transparent"
+                    />
+                  )}
+                  <img src={singlePreview} alt="Preview" className="max-h-72 mx-auto rounded-lg border border-[#27272f] object-contain" />
                   <p className="text-xs text-slate-300 font-mono">
-                    {singleFile?.name} · {((singleFile?.size || 0) / 1024).toFixed(1)} KB
+                    {singleFile?.name} Â· {((singleFile?.size || 0) / 1024).toFixed(1)} KB
                   </p>
                   <p className="text-[11px] text-cyan-400">Click or drop another image to replace</p>
                 </div>
@@ -189,7 +199,7 @@ export default function ImageAnalysisPage() {
                 <div className="py-8 space-y-3">
                   <Upload className="w-8 h-8 mx-auto text-cyan-400" />
                   <p className="text-sm font-medium text-white">Drop a road image here, or click to browse</p>
-                  <p className="text-xs text-slate-500">Supports JPG, JPEG, PNG, WEBP, BMP · EXIF GPS auto-extracted if present</p>
+                  <p className="text-xs text-slate-500">Supports JPG, JPEG, PNG, WEBP, BMP Â· EXIF GPS auto-extracted if present</p>
                 </div>
               )}
             </div>
@@ -197,7 +207,7 @@ export default function ImageAnalysisPage() {
             <div className="space-y-3">
               <p className="text-xs text-slate-400 leading-relaxed">
                 Implements the binocular ranging pipeline from Guan et al. (2025) Sec. 3.4: upload a rectified Left &amp; Right camera pair.
-                YOLOv8n detects potholes on the Left view while OpenCV StereoSGBM estimates disparity and distance (<span className="font-mono text-cyan-300">Z = b·f / d</span>).
+                YOLOv8n detects potholes on the Left view while OpenCV StereoSGBM estimates disparity and distance (<span className="font-mono text-cyan-300">Z = bÂ·f / d</span>).
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
@@ -207,7 +217,7 @@ export default function ImageAnalysisPage() {
                   <div
                     key={slot.label}
                     onClick={() => slot.ref.current?.click()}
-                    className="border-2 border-dashed border-[#1a323b] hover:border-cyan-500/50 rounded-xl p-4 text-center cursor-pointer bg-[#04090b]/60"
+                    className="border-2 border-dashed border-[#27272f] hover:border-cyan-500/50 rounded-xl p-4 text-center cursor-pointer bg-[#09090b]/60"
                   >
                     <input
                       ref={slot.ref}
@@ -222,7 +232,7 @@ export default function ImageAnalysisPage() {
                     <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-2">{slot.label}</p>
                     {slot.preview ? (
                       <div className="space-y-1.5">
-                        <img src={slot.preview} alt={slot.label} className="max-h-48 mx-auto rounded border border-[#1a323b] object-contain" />
+                        <img src={slot.preview} alt={slot.label} className="max-h-48 mx-auto rounded border border-[#27272f] object-contain" />
                         <p className="text-[11px] font-mono text-slate-300 truncate">{slot.file?.name}</p>
                       </div>
                     ) : (
@@ -316,7 +326,7 @@ export default function ImageAnalysisPage() {
       {/* Results Section */}
       {result && (
         <section className="panel p-5 space-y-5 border-cyan-500/35">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1a323b] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#27272f] pb-4">
             <div className="flex items-center gap-3">
               {result.num_detections > 0 ? (
                 <div className="w-10 h-10 rounded-lg bg-rose-500/15 border border-rose-500/40 flex items-center justify-center">
@@ -335,7 +345,7 @@ export default function ImageAnalysisPage() {
                   <SeverityBadge severity={result.severity} />
                 </div>
                 <p className="text-xs text-slate-400">
-                  {result.road_condition} · {result.num_detections} region(s) · {result.processing_time_ms?.toFixed(1)} ms · Method:{' '}
+                  {result.road_condition} Â· {result.num_detections} region(s) Â· {result.processing_time_ms?.toFixed(1)} ms Â· Method:{' '}
                   <span className="font-mono text-cyan-300">{result.severity_method}</span>
                 </p>
               </div>
@@ -373,7 +383,7 @@ export default function ImageAnalysisPage() {
           <div className={`grid gap-4 ${result.depth_map_url ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1 lg:grid-cols-2'}`}>
             <div>
               <p className="text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">Original Input</p>
-              <img src={mediaUrl(result.original_media_url)} alt="Original" className="w-full max-h-[420px] object-contain rounded-lg border border-[#1a323b] bg-black" />
+              <img src={mediaUrl(result.original_media_url)} alt="Original" className="w-full max-h-[420px] object-contain rounded-lg border border-[#27272f] bg-black" />
             </div>
             <div>
               <p className="text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">YOLOv8n Annotated Output</p>
@@ -384,13 +394,13 @@ export default function ImageAnalysisPage() {
                 <p className="text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">
                   StereoSGBM Disparity Map ({result.stereo_summary?.hole_fill_method})
                 </p>
-                <img src={mediaUrl(result.disparity_map_url)} alt="Disparity map" className="w-full max-h-[340px] object-contain rounded-lg border border-[#1a323b] bg-black" />
+                <img src={mediaUrl(result.disparity_map_url)} alt="Disparity map" className="w-full max-h-[340px] object-contain rounded-lg border border-[#27272f] bg-black" />
               </div>
             )}
             {result.depth_map_url && (
               <div>
                 <p className="text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">
-                  Estimated Depth Map (Median: {result.stereo_summary?.median_distance_m ?? '—'} m · Valid: {((result.stereo_summary?.valid_disparity_ratio || 0) * 100).toFixed(1)}%)
+                  Estimated Depth Map (Median: {result.stereo_summary?.median_distance_m ?? 'â€”'} m Â· Valid: {((result.stereo_summary?.valid_disparity_ratio || 0) * 100).toFixed(1)}%)
                 </p>
                 <img src={mediaUrl(result.depth_map_url)} alt="Depth map" className="w-full max-h-[340px] object-contain rounded-lg border border-teal-500/40 bg-black" />
               </div>
@@ -398,9 +408,9 @@ export default function ImageAnalysisPage() {
           </div>
 
           {/* Detection details table */}
-          <div className="overflow-x-auto rounded-lg border border-[#1a323b]">
+          <div className="overflow-x-auto rounded-lg border border-[#27272f]">
             <table className="w-full text-xs">
-              <thead className="bg-[#0b161b] text-slate-400 uppercase text-[10px] tracking-wider">
+              <thead className="bg-[#16161d] text-slate-400 uppercase text-[10px] tracking-wider">
                 <tr>
                   <th className="px-3 py-2 text-left">#</th>
                   <th className="px-3 py-2 text-left">Class</th>
@@ -412,10 +422,10 @@ export default function ImageAnalysisPage() {
                   <th className="px-3 py-2 text-left">Est. Width / Rel. Depth</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1a323b]">
+              <tbody className="divide-y divide-[#27272f]">
                 {result.detections && result.detections.length > 0 ? (
                   result.detections.map((d) => (
-                    <tr key={d.detection_id} className="hover:bg-[#0b161b]/60">
+                    <tr key={d.detection_id} className="hover:bg-[#16161d]/60">
                       <td className="px-3 py-2 font-mono text-slate-300">#{d.detection_id}</td>
                       <td className="px-3 py-2 text-white">{d.class_name}</td>
                       <td className="px-3 py-2 font-mono text-cyan-300">{(d.confidence * 100).toFixed(1)}%</td>
@@ -425,11 +435,11 @@ export default function ImageAnalysisPage() {
                       </td>
                       <td className="px-3 py-2 font-mono text-slate-300">{(d.bbox.area_ratio * 100).toFixed(2)}%</td>
                       <td className="px-3 py-2 font-mono text-slate-300">
-                        {d.estimated_distance_m != null ? `${d.estimated_distance_m.toFixed(2)} m` : '—'}
+                        {d.estimated_distance_m != null ? `${d.estimated_distance_m.toFixed(2)} m` : 'â€”'}
                       </td>
                       <td className="px-3 py-2 font-mono text-slate-400">
-                        {d.estimated_width_cm != null ? `${d.estimated_width_cm.toFixed(1)} cm` : '—'} /{' '}
-                        {d.estimated_depth_cm != null ? `${d.estimated_depth_cm.toFixed(1)} cm` : '—'}
+                        {d.estimated_width_cm != null ? `${d.estimated_width_cm.toFixed(1)} cm` : 'â€”'} /{' '}
+                        {d.estimated_depth_cm != null ? `${d.estimated_depth_cm.toFixed(1)} cm` : 'â€”'}
                       </td>
                     </tr>
                   ))
@@ -451,5 +461,6 @@ export default function ImageAnalysisPage() {
         </section>
       )}
     </div>
+    </PageTransition>
   );
 }

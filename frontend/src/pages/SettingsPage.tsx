@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Cpu, Save, Server } from 'lucide-react';
+import { PageTransition } from '../components/ui/PageTransition';
 import { getHealth, getModelInfo, getSettings, updateSettings } from '../services/api';
 import type { HealthResponse, ModelInfoResponse, SettingsPayload } from '../types';
 
@@ -39,7 +40,8 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <PageTransition>
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
       <form onSubmit={handleSave} className="panel p-5 xl:col-span-2 space-y-5">
         <h2 className="text-sm font-semibold text-white">Detection &amp; Stereo Camera Defaults</h2>
 
@@ -89,7 +91,7 @@ export default function SettingsPage() {
               />
             </label>
             <label className="space-y-1.5">
-              <span className="text-slate-300">Stereo Baseline b (cm) — Sony IMX307: 23.5</span>
+              <span className="text-slate-300">Stereo Baseline b (cm) â€” Sony IMX307: 23.5</span>
               <input
                 type="number"
                 step="0.1"
@@ -149,15 +151,15 @@ export default function SettingsPage() {
             {[
               ['Filename', modelInfo?.model_filename],
               ['Architecture', modelInfo?.architecture],
-              ['Size', modelInfo?.model_size_mb != null ? `${modelInfo.model_size_mb} MB` : '—'],
+              ['Size', modelInfo?.model_size_mb != null ? `${modelInfo.model_size_mb} MB` : 'â€”'],
               ['Parameters', modelInfo?.parameter_count?.toLocaleString()],
-              ['Classes', modelInfo ? Object.values(modelInfo.class_names).join(', ') : '—'],
+              ['Classes', modelInfo ? Object.values(modelInfo.class_names).join(', ') : 'â€”'],
               ['Ultralytics', modelInfo?.ultralytics_version],
               ['Device', modelInfo?.device],
             ].map(([k, v]) => (
-              <div key={String(k)} className="flex justify-between py-1 border-b border-[#1a323b]">
+              <div key={String(k)} className="flex justify-between py-1 border-b border-[#27272f]">
                 <span className="text-slate-400">{k}</span>
-                <span className="font-mono text-slate-200">{v || '—'}</span>
+                <span className="font-mono text-slate-200">{v || 'â€”'}</span>
               </div>
             ))}
           </div>
@@ -176,14 +178,15 @@ export default function SettingsPage() {
               ['Stereo WLS Contrib', health?.stereo_wls_contrib ? 'Enabled' : 'Telea+Bilateral fallback'],
               ['Version', health?.version],
             ].map(([k, v]) => (
-              <div key={String(k)} className="flex justify-between py-1 border-b border-[#1a323b]">
+              <div key={String(k)} className="flex justify-between py-1 border-b border-[#27272f]">
                 <span className="text-slate-400">{k}</span>
-                <span className="font-mono text-slate-200">{v || '—'}</span>
+                <span className="font-mono text-slate-200">{v || 'â€”'}</span>
               </div>
             ))}
           </div>
         </div>
       </div>
     </div>
+    </PageTransition>
   );
 }

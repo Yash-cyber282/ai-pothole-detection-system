@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { LocateFixed, MapPin, X } from 'lucide-react';
 import type { LocationInput } from '../types';
 
@@ -50,7 +50,7 @@ export function LocationPicker({ value, onChange }: LocationPickerProps) {
             type="button"
             onClick={handleUseBrowserGps}
             disabled={loading}
-            className="text-[11px] px-2 py-1 rounded border border-[#1a323b] bg-[#04090b] text-cyan-300 hover:border-cyan-400/60 flex items-center gap-1 disabled:opacity-50"
+            className="text-[11px] px-2 py-1 rounded border border-[#27272f] bg-[#09090b] text-cyan-300 hover:border-cyan-400/60 flex items-center gap-1 disabled:opacity-50"
           >
             <LocateFixed className="w-3 h-3" />
             {loading ? 'Locating...' : 'Use Browser GPS'}

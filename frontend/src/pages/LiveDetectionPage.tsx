@@ -1,5 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+﻿import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Camera, CameraOff, Save, Video } from 'lucide-react';
+import { PageTransition } from '../components/ui/PageTransition';
 import { LocationPicker } from '../components/LocationPicker';
 import { SeverityBadge } from '../components/SeverityBadge';
 import { detectLiveFrame } from '../services/api';
@@ -60,13 +61,13 @@ export default function LiveDetectionPage() {
       ctx.lineWidth = 2.5;
       ctx.strokeRect(x, y, w, h);
 
-      const label = `#${d.detection_id} ${d.class_name} ${(d.confidence * 100).toFixed(0)}% · ${d.severity.toUpperCase()}`;
+      const label = `#${d.detection_id} ${d.class_name} ${(d.confidence * 100).toFixed(0)}% Â· ${d.severity.toUpperCase()}`;
       ctx.font = 'bold 13px Inter, system-ui, sans-serif';
       const tw = ctx.measureText(label).width;
       const ly = y > 24 ? y - 22 : y + 2;
       ctx.fillStyle = color;
       ctx.fillRect(x, ly, tw + 12, 20);
-      ctx.fillStyle = '#04090b';
+      ctx.fillStyle = '#09090b';
       ctx.fillText(label, x + 6, ly + 14);
     });
   }, []);
@@ -166,7 +167,8 @@ export default function LiveDetectionPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <PageTransition>
+      <div className="space-y-5">
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
         {/* Live Feed Viewport */}
         <div className="panel xl:col-span-2 overflow-hidden">
@@ -211,7 +213,7 @@ export default function LiveDetectionPage() {
             <canvas ref={captureRef} className="hidden" />
             {!active && (
               <div className="text-center space-y-3 p-6">
-                <div className="w-14 h-14 mx-auto rounded-full bg-[#0b161b] border border-[#1a323b] flex items-center justify-center">
+                <div className="w-14 h-14 mx-auto rounded-full bg-[#16161d] border border-[#27272f] flex items-center justify-center">
                   <Camera className="w-6 h-6 text-slate-400" />
                 </div>
                 <p className="text-sm text-slate-300">Camera is idle. Click <span className="text-cyan-300 font-medium">Start Webcam</span> to stream frames to your local YOLOv8n detector.</p>
@@ -268,7 +270,7 @@ export default function LiveDetectionPage() {
                 className="w-full accent-cyan-400"
               />
               <p className="text-[11px] text-slate-500 mt-1">
-                On CPU inference, 700–1200 ms keeps frame updates smooth.
+                On CPU inference, 700â€“1200 ms keeps frame updates smooth.
               </p>
             </div>
           </div>
@@ -276,21 +278,21 @@ export default function LiveDetectionPage() {
           <div className="panel p-4 space-y-3">
             <h3 className="text-sm font-semibold text-white">Live Telemetry</h3>
             <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="p-2.5 rounded bg-[#0b161b] border border-[#1a323b]">
+              <div className="p-2.5 rounded bg-[#16161d] border border-[#27272f]">
                 <p className="text-slate-400 text-[10px] uppercase">Processed</p>
                 <p className="text-lg font-semibold text-white tabular-nums mt-0.5">{sessionFrames}</p>
               </div>
-              <div className="p-2.5 rounded bg-[#0b161b] border border-[#1a323b]">
+              <div className="p-2.5 rounded bg-[#16161d] border border-[#27272f]">
                 <p className="text-slate-400 text-[10px] uppercase">Positive Hits</p>
                 <p className="text-lg font-semibold text-cyan-300 tabular-nums mt-0.5">{sessionHits}</p>
               </div>
-              <div className="p-2.5 rounded bg-[#0b161b] border border-[#1a323b]">
+              <div className="p-2.5 rounded bg-[#16161d] border border-[#27272f]">
                 <p className="text-slate-400 text-[10px] uppercase">Last Latency</p>
                 <p className="text-sm font-semibold text-white tabular-nums mt-0.5">
-                  {lastResult ? `${lastResult.processing_time_ms.toFixed(0)} ms` : '—'}
+                  {lastResult ? `${lastResult.processing_time_ms.toFixed(0)} ms` : 'â€”'}
                 </p>
               </div>
-              <div className="p-2.5 rounded bg-[#0b161b] border border-[#1a323b]">
+              <div className="p-2.5 rounded bg-[#16161d] border border-[#27272f]">
                 <p className="text-slate-400 text-[10px] uppercase">Severity</p>
                 <div className="mt-1">
                   <SeverityBadge severity={lastResult?.severity || 'none'} />
@@ -305,5 +307,6 @@ export default function LiveDetectionPage() {
         </div>
       </div>
     </div>
+    </PageTransition>
   );
 }

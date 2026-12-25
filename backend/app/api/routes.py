@@ -690,7 +690,7 @@ def export_detection_report(
 <body>
   <h1>Pothole Detection &amp; Road Safety Report</h1>
   <div class="meta">
-    NIT Jalandhar CSE Group 6 · Record ID: {html.escape(detail['id'])} · Generated: {html.escape(detail['created_at'])}
+    RoadGuard AI · Record ID: {html.escape(detail['id'])} · Generated: {html.escape(detail['created_at'])}
   </div>
   <div class="grid">
     <div class="card"><div class="label">Status</div><div class="value">{html.escape(detail['road_condition'])}</div></div>
