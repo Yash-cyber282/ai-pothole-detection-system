@@ -3,7 +3,7 @@ import React from 'react';
 export function Skeleton({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`animate-pulse rounded-md bg-gradient-to-r from-[#0b161b] via-[#13262e] to-[#0b161b] ${className}`}
+      className={`animate-pulse rounded-md bg-gradient-to-r from-[#14141a] via-[#1f1f29] to-[#14141a] ${className}`}
     />
   );
 }

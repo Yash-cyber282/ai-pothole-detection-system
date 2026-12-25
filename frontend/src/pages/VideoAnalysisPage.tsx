@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+﻿import React, { useRef, useState } from 'react';
 import {
   AlertTriangle,
   Download,
@@ -68,7 +68,7 @@ export default function VideoAnalysisPage() {
         <div className="panel p-5 xl:col-span-2 space-y-4">
           <div
             onClick={() => fileRef.current?.click()}
-            className="border-2 border-dashed border-[#1a323b] hover:border-cyan-500/50 rounded-xl p-8 text-center cursor-pointer bg-[#04090b]/60 transition-colors"
+            className="border-2 border-dashed border-[#27272f] hover:border-cyan-500/50 rounded-xl p-8 text-center cursor-pointer bg-[#09090b]/60 transition-colors"
           >
             <input
               ref={fileRef}
@@ -86,14 +86,14 @@ export default function VideoAnalysisPage() {
                 <Film className="w-9 h-9 mx-auto text-cyan-400" />
                 <p className="text-sm font-medium text-white">{videoFile.name}</p>
                 <p className="text-xs font-mono text-slate-400">
-                  {(videoFile.size / (1024 * 1024)).toFixed(2)} MB · Click to change video
+                  {(videoFile.size / (1024 * 1024)).toFixed(2)} MB Â· Click to change video
                 </p>
               </div>
             ) : (
               <div className="space-y-3 py-4">
                 <Upload className="w-8 h-8 mx-auto text-cyan-400" />
                 <p className="text-sm font-medium text-white">Upload a road video for frame-by-frame pothole detection</p>
-                <p className="text-xs text-slate-500">MP4, AVI, MOV, MKV, WEBM · Annotated H.264 video generated with OpenCV + FFmpeg</p>
+                <p className="text-xs text-slate-500">MP4, AVI, MOV, MKV, WEBM Â· Annotated H.264 video generated with OpenCV + FFmpeg</p>
               </div>
             )}
           </div>
@@ -159,15 +159,15 @@ export default function VideoAnalysisPage() {
 
       {result && (
         <section className="panel p-5 space-y-5 border-cyan-500/35">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1a323b] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#27272f] pb-4">
             <div>
               <div className="flex items-center gap-2.5">
                 <h3 className="text-lg font-semibold text-white">Video Analysis Complete</h3>
                 <SeverityBadge severity={result.severity} />
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                {result.video_processed_frames} sampled frames ({result.video_duration_s}s @ {result.video_fps} fps) ·{' '}
-                {result.video_frames_with_potholes} frames with potholes · Total boxes: {result.num_detections} ·{' '}
+                {result.video_processed_frames} sampled frames ({result.video_duration_s}s @ {result.video_fps} fps) Â·{' '}
+                {result.video_frames_with_potholes} frames with potholes Â· Total boxes: {result.num_detections} Â·{' '}
                 Processed in {((result.processing_time_ms || 0) / 1000).toFixed(1)}s
               </p>
             </div>
@@ -201,18 +201,18 @@ export default function VideoAnalysisPage() {
 
           {/* Detection timeline chart */}
           {result.video_timeline && result.video_timeline.length > 0 && (
-            <div className="p-4 rounded-lg bg-[#0b161b] border border-[#1a323b]">
+            <div className="p-4 rounded-lg bg-[#16161d] border border-[#27272f]">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">
                 Pothole Detections Over Video Timeline
               </h4>
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={result.video_timeline}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1a323b" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#27272f" />
                     <XAxis dataKey="timestamp_s" stroke="#64748b" fontSize={11} unit="s" />
                     <YAxis stroke="#64748b" fontSize={11} allowDecimals={false} />
                     <Tooltip
-                      contentStyle={{ background: '#071014', border: '1px solid #1a323b', borderRadius: 8, fontSize: 12 }}
+                      contentStyle={{ background: '#111115', border: '1px solid #27272f', borderRadius: 8, fontSize: 12 }}
                     />
                     <Area type="monotone" dataKey="detections_count" name="Potholes" stroke="#22d3ee" fill="#22d3ee" fillOpacity={0.2} />
                   </AreaChart>
@@ -229,11 +229,11 @@ export default function VideoAnalysisPage() {
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {result.keyframes.map((kf) => (
-                  <div key={kf.frame_index} className="rounded-lg overflow-hidden border border-[#1a323b] bg-[#04090b]">
+                  <div key={kf.frame_index} className="rounded-lg overflow-hidden border border-[#27272f] bg-[#09090b]">
                     <img src={mediaUrl(kf.image_url)} alt={`Keyframe ${kf.timestamp_s}s`} className="w-full h-40 object-cover" />
                     <div className="p-2.5 flex items-center justify-between text-xs">
                       <span className="font-mono text-slate-300">t = {kf.timestamp_s.toFixed(2)}s</span>
-                      <span className="text-cyan-300">{kf.detections_count} box(es) · {(kf.max_confidence * 100).toFixed(0)}%</span>
+                      <span className="text-cyan-300">{kf.detections_count} box(es) Â· {(kf.max_confidence * 100).toFixed(0)}%</span>
                     </div>
                   </div>
                 ))}

@@ -20,21 +20,21 @@ const PRESET_CONFIG: Record<
   { color: string; anomalyColor: string; links: boolean; scan: boolean; label: string }
 > = {
   gather: {
-    color: 'rgba(86, 217, 232, 0.72)',
-    anomalyColor: 'rgba(248, 113, 113, 0.92)',
+    color: 'rgba(129, 140, 248, 0.78)',
+    anomalyColor: 'rgba(244, 63, 94, 0.94)',
     links: false,
     scan: true,
     label: 'GATHER // DEPTH SWARM',
   },
   scanner: {
-    color: 'rgba(34, 211, 238, 0.78)',
+    color: 'rgba(56, 189, 248, 0.80)',
     anomalyColor: 'rgba(251, 191, 36, 0.95)',
     links: true,
     scan: true,
     label: 'SCANNER // TELEMETRY',
   },
   blueprint: {
-    color: 'rgba(45, 212, 191, 0.68)',
+    color: 'rgba(167, 139, 250, 0.72)',
     anomalyColor: 'rgba(56, 189, 248, 0.95)',
     links: true,
     scan: false,
@@ -133,7 +133,7 @@ export function DepthSwarmCanvas({ preset = 'gather' }: { preset?: SwarmPreset }
 
       // Optional mesh links
       if (cfg.links) {
-        ctx.strokeStyle = 'rgba(34, 211, 238, 0.16)';
+        ctx.strokeStyle = 'rgba(129, 140, 248, 0.18)';
         ctx.lineWidth = 0.7;
         for (let i = 0; i < particles.length; i++) {
           const a = particles[i];
@@ -163,7 +163,7 @@ export function DepthSwarmCanvas({ preset = 'gather' }: { preset?: SwarmPreset }
       }
 
       // Anomaly tracking box (HUD reticle)
-      ctx.strokeStyle = 'rgba(34, 211, 238, 0.75)';
+      ctx.strokeStyle = 'rgba(167, 139, 250, 0.8)';
       ctx.lineWidth = 1.25;
       const bx = cx - rx;
       const by = cy - ry;
@@ -173,9 +173,9 @@ export function DepthSwarmCanvas({ preset = 'gather' }: { preset?: SwarmPreset }
       if (cfg.scan && !prefersReduced) {
         const scanY = ((t * 36) % (height + 40)) - 20;
         const grad = ctx.createLinearGradient(0, scanY - 14, 0, scanY + 14);
-        grad.addColorStop(0, 'rgba(34, 211, 238, 0)');
-        grad.addColorStop(0.5, 'rgba(34, 211, 238, 0.25)');
-        grad.addColorStop(1, 'rgba(34, 211, 238, 0)');
+        grad.addColorStop(0, 'rgba(129, 140, 248, 0)');
+        grad.addColorStop(0.5, 'rgba(129, 140, 248, 0.28)');
+        grad.addColorStop(1, 'rgba(129, 140, 248, 0)');
         ctx.fillStyle = grad;
         ctx.fillRect(0, scanY - 14, width, 28);
       }
@@ -194,7 +194,7 @@ export function DepthSwarmCanvas({ preset = 'gather' }: { preset?: SwarmPreset }
   }, [preset, prefersReduced]);
 
   return (
-    <div className="relative h-48 w-full overflow-hidden rounded-lg border border-[#1a323b] bg-[#04090b]">
+    <div className="relative h-48 w-full overflow-hidden rounded-lg border border-white/[0.08] bg-[#09090b]">
       <canvas
         ref={canvasRef}
         onMouseMove={(e) => {
@@ -208,7 +208,7 @@ export function DepthSwarmCanvas({ preset = 'gather' }: { preset?: SwarmPreset }
         aria-label="Interactive 3D depth-swarm road relief visualization"
       />
       <div className="pointer-events-none absolute top-2 left-2.5 flex items-center gap-2">
-        <span className="rounded bg-[#060d11]/90 border border-[#1a323b] px-2 py-0.5 font-mono text-[10px] text-cyan-300">
+        <span className="rounded bg-[#111115]/90 border border-white/[0.1] px-2 py-0.5 font-mono text-[10px] text-indigo-300">
           {PRESET_CONFIG[preset].label}
         </span>
       </div>

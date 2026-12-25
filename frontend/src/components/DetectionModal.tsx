@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Download, FileJson, FileSpreadsheet, FileText, MapPin, Trash2, X } from 'lucide-react';
 import { mediaUrl, reportDownloadUrl, updateDetectionLocation } from '../services/api';
@@ -53,20 +53,20 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
         initial={{ opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-[#071014] border border-[#1a323b] rounded-xl shadow-2xl"
+        className="w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-[#111115] border border-[#27272f] rounded-xl shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 px-5 py-4 bg-[#071014]/95 border-b border-[#1a323b] flex items-center justify-between gap-4">
+        <div className="sticky top-0 z-10 px-5 py-4 bg-[#111115]/95 border-b border-[#27272f] flex items-center justify-between gap-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2.5 flex-wrap">
               <h2 className="text-lg font-semibold text-white truncate">{record.original_filename}</h2>
               <SeverityBadge severity={record.severity} />
-              <span className="text-[11px] uppercase px-2 py-0.5 rounded bg-[#0f1f26] border border-[#1a323b] text-slate-300">
+              <span className="text-[11px] uppercase px-2 py-0.5 rounded bg-[#0f1f26] border border-[#27272f] text-slate-300">
                 {record.source_type}
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-0.5 font-mono">
-              ID: {record.id} · {new Date(record.created_at).toLocaleString()}
+              ID: {record.id} Â· {new Date(record.created_at).toLocaleString()}
             </p>
           </div>
           <button onClick={onClose} className="p-2 rounded hover:bg-[#0f1f26] text-slate-400 hover:text-white">
@@ -77,25 +77,25 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
         <div className="p-5 space-y-5">
           {/* Summary metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-lg bg-[#0b161b] border border-[#1a323b]">
+            <div className="p-3 rounded-lg bg-[#16161d] border border-[#27272f]">
               <p className="text-[10px] uppercase tracking-wider text-slate-400">Road Condition</p>
               <p className="text-sm font-medium text-white mt-1">{record.road_condition}</p>
             </div>
-            <div className="p-3 rounded-lg bg-[#0b161b] border border-[#1a323b]">
+            <div className="p-3 rounded-lg bg-[#16161d] border border-[#27272f]">
               <p className="text-[10px] uppercase tracking-wider text-slate-400">Detections</p>
               <p className="text-sm font-medium text-cyan-300 mt-1 tabular-nums">{record.num_detections}</p>
             </div>
-            <div className="p-3 rounded-lg bg-[#0b161b] border border-[#1a323b]">
+            <div className="p-3 rounded-lg bg-[#16161d] border border-[#27272f]">
               <p className="text-[10px] uppercase tracking-wider text-slate-400">Avg / Max Conf.</p>
               <p className="text-sm font-medium text-white mt-1 tabular-nums">
-                {record.avg_confidence != null ? `${(record.avg_confidence * 100).toFixed(1)}%` : '—'} /{' '}
-                {record.max_confidence != null ? `${(record.max_confidence * 100).toFixed(1)}%` : '—'}
+                {record.avg_confidence != null ? `${(record.avg_confidence * 100).toFixed(1)}%` : 'â€”'} /{' '}
+                {record.max_confidence != null ? `${(record.max_confidence * 100).toFixed(1)}%` : 'â€”'}
               </p>
             </div>
-            <div className="p-3 rounded-lg bg-[#0b161b] border border-[#1a323b]">
+            <div className="p-3 rounded-lg bg-[#16161d] border border-[#27272f]">
               <p className="text-[10px] uppercase tracking-wider text-slate-400">Latency</p>
               <p className="text-sm font-medium text-white mt-1 tabular-nums">
-                {record.processing_time_ms != null ? `${record.processing_time_ms.toFixed(1)} ms` : '—'}
+                {record.processing_time_ms != null ? `${record.processing_time_ms.toFixed(1)} ms` : 'â€”'}
               </p>
             </div>
           </div>
@@ -107,7 +107,7 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
               <video
                 src={mediaUrl(record.annotated_media_url)}
                 controls
-                className="w-full max-h-[420px] rounded-lg border border-[#1a323b] bg-black"
+                className="w-full max-h-[420px] rounded-lg border border-[#27272f] bg-black"
               />
             </div>
           ) : (
@@ -117,7 +117,7 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
                 <img
                   src={mediaUrl(record.original_media_url)}
                   alt="Original"
-                  className="w-full max-h-[360px] object-contain rounded-lg border border-[#1a323b] bg-black"
+                  className="w-full max-h-[360px] object-contain rounded-lg border border-[#27272f] bg-black"
                 />
               </div>
               {record.annotated_media_url && (
@@ -144,7 +144,7 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
           )}
 
           {/* Export buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#1a323b]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#27272f]">
             <div className="flex flex-wrap items-center gap-2">
               {record.annotated_media_url && (
                 <a href={mediaUrl(record.annotated_media_url)} download className="btn-cyber text-xs py-1.5 px-3">
@@ -179,11 +179,11 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
           {/* Bounding box table */}
           <div>
             <p className="text-xs uppercase tracking-wider text-slate-400 mb-2">
-              Detected Regions ({record.detections?.length ?? 0}) · Severity Method: <span className="text-cyan-300 font-mono">{record.severity_method}</span>
+              Detected Regions ({record.detections?.length ?? 0}) Â· Severity Method: <span className="text-cyan-300 font-mono">{record.severity_method}</span>
             </p>
-            <div className="overflow-x-auto rounded-lg border border-[#1a323b]">
+            <div className="overflow-x-auto rounded-lg border border-[#27272f]">
               <table className="w-full text-xs">
-                <thead className="bg-[#0b161b] text-slate-400 uppercase text-[10px] tracking-wider">
+                <thead className="bg-[#16161d] text-slate-400 uppercase text-[10px] tracking-wider">
                   <tr>
                     <th className="px-3 py-2 text-left">#</th>
                     <th className="px-3 py-2 text-left">Class</th>
@@ -194,10 +194,10 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
                     <th className="px-3 py-2 text-left">Distance</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1a323b]">
+                <tbody className="divide-y divide-[#27272f]">
                   {record.detections && record.detections.length > 0 ? (
                     record.detections.map((d) => (
-                      <tr key={d.detection_id} className="hover:bg-[#0b161b]/70">
+                      <tr key={d.detection_id} className="hover:bg-[#16161d]/70">
                         <td className="px-3 py-2 font-mono text-slate-300">#{d.detection_id}</td>
                         <td className="px-3 py-2 text-white">{d.class_name}</td>
                         <td className="px-3 py-2 font-mono text-cyan-300">{(d.confidence * 100).toFixed(1)}%</td>
@@ -207,7 +207,7 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
                         </td>
                         <td className="px-3 py-2 font-mono text-slate-300">{(d.bbox.area_ratio * 100).toFixed(2)}%</td>
                         <td className="px-3 py-2 font-mono text-slate-300">
-                          {d.estimated_distance_m != null ? `${d.estimated_distance_m.toFixed(2)} m` : '—'}
+                          {d.estimated_distance_m != null ? `${d.estimated_distance_m.toFixed(2)} m` : 'â€”'}
                         </td>
                       </tr>
                     ))
@@ -224,7 +224,7 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
           </div>
 
           {/* Update GPS Coordinates form */}
-          <form onSubmit={handleSaveLocation} className="p-4 rounded-lg bg-[#0b161b] border border-[#1a323b] space-y-2.5">
+          <form onSubmit={handleSaveLocation} className="p-4 rounded-lg bg-[#16161d] border border-[#27272f] space-y-2.5">
             <div className="flex items-center gap-2 text-xs font-medium text-slate-200">
               <MapPin className="w-3.5 h-3.5 text-cyan-400" />
               Tag / Update GPS Location (for Road Damage Map)

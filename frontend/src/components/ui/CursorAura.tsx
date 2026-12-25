@@ -34,7 +34,7 @@ export function CursorAura() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
       style={{
-        background: `radial-gradient(520px circle at ${pos.x}px ${pos.y}px, rgba(34, 211, 238, 0.055), transparent 65%)`,
+        background: `radial-gradient(520px circle at ${pos.x}px ${pos.y}px, rgba(129, 140, 248, 0.07), transparent 65%)`,
       }}
     />
   );

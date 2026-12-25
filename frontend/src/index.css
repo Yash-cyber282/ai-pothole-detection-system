@@ -9,8 +9,8 @@
   body,
   #root {
     min-height: 100%;
-    background-color: #04090b;
-    color: #eef6f8;
+    background-color: #09090b;
+    color: #fafafa;
   }
 
   ::-webkit-scrollbar {
@@ -18,72 +18,72 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #04090b;
+    background: #09090b;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1a323b;
+    background: #27272f;
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #0d9488;
+    background: #6366f1;
   }
 }
 
 @layer components {
   .panel {
-    @apply bg-[#081216]/90 border border-[#1a323b] rounded-lg backdrop-blur-sm;
+    @apply bg-[#111115]/90 border border-white/[0.08] rounded-xl backdrop-blur-md shadow-lg shadow-black/25;
   }
 
   .panel-header {
-    @apply px-4 py-3 border-b border-[#1a323b] flex items-center justify-between gap-3;
+    @apply px-4 py-3 border-b border-white/[0.08] flex items-center justify-between gap-3;
   }
 
   .btn-cyber {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium
-           bg-gradient-to-r from-teal-700 to-cyan-600 text-white
-           hover:from-teal-600 hover:to-cyan-500
-           border border-cyan-400/30 shadow-sm shadow-cyan-500/10
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+           bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-500 text-white
+           hover:from-indigo-500 hover:via-violet-500 hover:to-sky-400
+           border border-white/15 shadow-md shadow-indigo-500/20
            transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-md text-sm font-medium
-           bg-[#0b161b] text-slate-300 border border-[#1a323b]
-           hover:border-cyan-400/50 hover:text-cyan-300
+    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium
+           bg-[#16161d] text-zinc-200 border border-white/[0.09]
+           hover:border-indigo-400/50 hover:text-white hover:bg-[#1c1c26]
            transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .input-dark {
-    @apply bg-[#04090b] border border-[#1a323b] rounded-md px-3 py-2 text-sm text-slate-100
-           placeholder:text-slate-500 focus:outline-none focus:border-cyan-400/70 focus:ring-1 focus:ring-cyan-400/30
+    @apply bg-[#09090b] border border-white/[0.1] rounded-lg px-3 py-2 text-sm text-zinc-100
+           placeholder:text-zinc-500 focus:outline-none focus:border-indigo-400/70 focus:ring-1 focus:ring-indigo-400/30
            transition-colors;
   }
 
   .grid-overlay {
     background-image:
-      linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
-    background-size: 36px 36px;
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
 }
 
 /* Dark Leaflet map polish */
 .leaflet-container {
-  background: #04090b;
+  background: #09090b;
   font-family: Inter, system-ui, sans-serif;
 }
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: #09151a;
-  color: #eef6f8;
-  border: 1px solid #1a323b;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  background: #111115;
+  color: #fafafa;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
 }
 
 .leaflet-popup-close-button {
-  color: #94a3b8 !important;
+  color: #a1a1aa !important;
 }
 .leaflet-popup-close-button:hover {
-  color: #22d3ee !important;
+  color: #818cf8 !important;
 }

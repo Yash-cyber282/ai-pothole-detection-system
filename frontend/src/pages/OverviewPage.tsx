@@ -56,18 +56,18 @@ export default function OverviewPage() {
     <PageTransition>
       <div className="space-y-6">
       {/* Hero Banner */}
-      <section className="panel p-6 sm:p-7 relative overflow-hidden bg-gradient-to-br from-[#071820] via-[#071217] to-[#050b0e]">
-        <div className="absolute right-0 top-0 w-96 h-96 bg-cyan-500/10 blur-3xl rounded-full pointer-events-none" />
+      <section className="panel p-6 sm:p-7 relative overflow-hidden bg-gradient-to-br from-[#16152a] via-[#111117] to-[#0b0b0f]">
+        <div className="absolute right-0 top-0 w-96 h-96 bg-indigo-500/15 blur-3xl rounded-full pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded border border-cyan-500/35 bg-cyan-500/10 text-[11px] font-medium tracking-wider uppercase text-cyan-300">
+            <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded border border-indigo-400/35 bg-indigo-500/10 text-[11px] font-medium tracking-wider uppercase text-indigo-300">
               AI-Powered Road Intelligence
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
               AI-Based Pothole Detection &amp; Road Safety Monitoring System
             </h2>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              Operational command center powered by our trained <span className="font-mono text-cyan-300">best.pt</span>{' '}
+            <p className="text-sm text-zinc-300 leading-relaxed">
+              Operational command center powered by our trained <span className="font-mono text-indigo-300">best.pt</span>{' '}
               ({modelInfo?.architecture || 'YOLOv8n'}) detector with multi-source ingestion (Image, Stereo Pair, Video, Live Webcam),
               optional binocular depth ranging, severity scoring, GPS mapping, and downloadable reports.
             </p>
@@ -88,26 +88,26 @@ export default function OverviewPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3 shrink-0 lg:w-72">
-            <div className="p-3.5 rounded-lg bg-[#050d11]/90 border border-[#1a323b]">
-              <p className="text-[10px] uppercase tracking-wider text-slate-400">mAP@50 (best.pt)</p>
-              <p className="text-xl font-semibold text-cyan-300 mt-1 tabular-nums">
+            <div className="p-3.5 rounded-lg bg-[#0d0d12]/90 border border-white/[0.08]">
+              <p className="text-[10px] uppercase tracking-wider text-zinc-400">mAP@50 (best.pt)</p>
+              <p className="text-xl font-semibold text-indigo-300 mt-1 tabular-nums">
                 {metrics['metrics/mAP50(B)'] != null ? `${(metrics['metrics/mAP50(B)'] * 100).toFixed(1)}%` : '—'}
               </p>
             </div>
-            <div className="p-3.5 rounded-lg bg-[#050d11]/90 border border-[#1a323b]">
-              <p className="text-[10px] uppercase tracking-wider text-slate-400">Precision (best.pt)</p>
+            <div className="p-3.5 rounded-lg bg-[#0d0d12]/90 border border-white/[0.08]">
+              <p className="text-[10px] uppercase tracking-wider text-zinc-400">Precision (best.pt)</p>
               <p className="text-xl font-semibold text-emerald-300 mt-1 tabular-nums">
                 {metrics['metrics/precision(B)'] != null ? `${(metrics['metrics/precision(B)'] * 100).toFixed(1)}%` : '—'}
               </p>
             </div>
-            <div className="p-3.5 rounded-lg bg-[#050d11]/90 border border-[#1a323b]">
-              <p className="text-[10px] uppercase tracking-wider text-slate-400">Recall (best.pt)</p>
-              <p className="text-xl font-semibold text-teal-300 mt-1 tabular-nums">
+            <div className="p-3.5 rounded-lg bg-[#0d0d12]/90 border border-white/[0.08]">
+              <p className="text-[10px] uppercase tracking-wider text-zinc-400">Recall (best.pt)</p>
+              <p className="text-xl font-semibold text-sky-300 mt-1 tabular-nums">
                 {metrics['metrics/recall(B)'] != null ? `${(metrics['metrics/recall(B)'] * 100).toFixed(1)}%` : '—'}
               </p>
             </div>
-            <div className="p-3.5 rounded-lg bg-[#050d11]/90 border border-[#1a323b]">
-              <p className="text-[10px] uppercase tracking-wider text-slate-400">Params</p>
+            <div className="p-3.5 rounded-lg bg-[#0d0d12]/90 border border-white/[0.08]">
+              <p className="text-[10px] uppercase tracking-wider text-zinc-400">Params</p>
               <p className="text-xl font-semibold text-white mt-1 tabular-nums">
                 {modelInfo?.parameter_count ? `${(modelInfo.parameter_count / 1e6).toFixed(2)}M` : '—'}
               </p>
@@ -168,10 +168,10 @@ export default function OverviewPage() {
         </div>
         <div className="p-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {PIPELINE_STEPS.map((s) => (
-            <div key={s.num} className="p-4 rounded-lg bg-[#0b161b] border border-[#1a323b] space-y-2">
-              <span className="text-xs font-mono text-cyan-400">{s.num}</span>
+            <div key={s.num} className="p-4 rounded-lg bg-[#16161d] border border-white/[0.08] space-y-2">
+              <span className="text-xs font-mono text-indigo-400">{s.num}</span>
               <h4 className="text-sm font-semibold text-white">{s.title}</h4>
-              <p className="text-xs text-slate-400 leading-relaxed">{s.desc}</p>
+              <p className="text-xs text-zinc-400 leading-relaxed">{s.desc}</p>
             </div>
           ))}
         </div>

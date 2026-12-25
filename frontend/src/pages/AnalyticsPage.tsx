@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -60,7 +60,7 @@ export default function AnalyticsPage() {
     <PageTransition>
       <div className="space-y-6">
       {/* Tabs */}
-      <div className="inline-flex flex-wrap rounded-lg border border-[#1a323b] bg-[#071014] p-1 gap-1">
+      <div className="inline-flex flex-wrap rounded-lg border border-[#27272f] bg-[#111115] p-1 gap-1">
         <button
           onClick={() => setTab('live')}
           className={`px-3.5 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 ${
@@ -100,10 +100,10 @@ export default function AnalyticsPage() {
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.timeline_daily}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1a323b" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#27272f" />
                     <XAxis dataKey="date" stroke="#64748b" fontSize={11} />
                     <YAxis stroke="#64748b" fontSize={11} allowDecimals={false} />
-                    <Tooltip contentStyle={{ background: '#071014', border: '1px solid #1a323b', borderRadius: 8 }} />
+                    <Tooltip contentStyle={{ background: '#111115', border: '1px solid #27272f', borderRadius: 8 }} />
                     <Legend />
                     <Bar dataKey="scans" name="Scans" fill="#0d9488" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="potholes" name="Potholes" fill="#22d3ee" radius={[4, 4, 0, 0]} />
@@ -123,7 +123,7 @@ export default function AnalyticsPage() {
                       <Cell key={entry.key} fill={SEV_COLORS[entry.key] || '#22d3ee'} />
                     ))}
                   </Pie>
-                  <Tooltip contentStyle={{ background: '#071014', border: '1px solid #1a323b', borderRadius: 8 }} />
+                  <Tooltip contentStyle={{ background: '#111115', border: '1px solid #27272f', borderRadius: 8 }} />
                   <Legend />
                 </PieChart>
               </ResponsiveContainer>
@@ -135,10 +135,10 @@ export default function AnalyticsPage() {
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.confidence_histogram}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1a323b" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#27272f" />
                   <XAxis dataKey="range" stroke="#64748b" fontSize={11} />
                   <YAxis stroke="#64748b" fontSize={11} allowDecimals={false} />
-                  <Tooltip contentStyle={{ background: '#071014', border: '1px solid #1a323b', borderRadius: 8 }} />
+                  <Tooltip contentStyle={{ background: '#111115', border: '1px solid #27272f', borderRadius: 8 }} />
                   <Bar dataKey="count" name="Detections" fill="#22d3ee" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -153,10 +153,10 @@ export default function AnalyticsPage() {
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.latency_by_source}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1a323b" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#27272f" />
                     <XAxis dataKey="source" stroke="#64748b" fontSize={11} />
                     <YAxis stroke="#64748b" fontSize={11} />
-                    <Tooltip contentStyle={{ background: '#071014', border: '1px solid #1a323b', borderRadius: 8 }} />
+                    <Tooltip contentStyle={{ background: '#111115', border: '1px solid #27272f', borderRadius: 8 }} />
                     <Bar dataKey="avg_ms" name="Avg Latency (ms)" fill="#0d9488" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -177,10 +177,10 @@ export default function AnalyticsPage() {
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data.model_training_curve}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1a323b" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#27272f" />
                     <XAxis dataKey="epoch" stroke="#64748b" fontSize={11} />
                     <YAxis stroke="#64748b" fontSize={11} domain={[0, 1]} />
-                    <Tooltip contentStyle={{ background: '#071014', border: '1px solid #1a323b', borderRadius: 8 }} />
+                    <Tooltip contentStyle={{ background: '#111115', border: '1px solid #27272f', borderRadius: 8 }} />
                     <Legend />
                     <Line type="monotone" dataKey="mAP50" name="mAP@50" stroke="#22d3ee" dot={false} strokeWidth={2} />
                     <Line type="monotone" dataKey="mAP50_95" name="mAP@50-95" stroke="#0d9488" dot={false} strokeWidth={2} />
@@ -196,10 +196,10 @@ export default function AnalyticsPage() {
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data.model_training_curve}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1a323b" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#27272f" />
                     <XAxis dataKey="epoch" stroke="#64748b" fontSize={11} />
                     <YAxis stroke="#64748b" fontSize={11} />
-                    <Tooltip contentStyle={{ background: '#071014', border: '1px solid #1a323b', borderRadius: 8 }} />
+                    <Tooltip contentStyle={{ background: '#111115', border: '1px solid #27272f', borderRadius: 8 }} />
                     <Legend />
                     <Line type="monotone" dataKey="train_box_loss" name="Train Box Loss" stroke="#22d3ee" dot={false} strokeWidth={2} />
                     <Line type="monotone" dataKey="val_box_loss" name="Val Box Loss" stroke="#f87171" dot={false} strokeWidth={2} />
@@ -214,7 +214,7 @@ export default function AnalyticsPage() {
 
       {tab === 'paper' && (
         <div className="space-y-5">
-          <div className="p-4 rounded-lg bg-[#0b161b] border border-[#1a323b] text-xs text-slate-300 space-y-1.5">
+          <div className="p-4 rounded-lg bg-[#16161d] border border-[#27272f] text-xs text-slate-300 space-y-1.5">
             <p className="text-cyan-300 font-semibold">{bp.note}</p>
             <p className="text-slate-400">Source: {bp.citation}</p>
           </div>
@@ -225,10 +225,10 @@ export default function AnalyticsPage() {
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={bp.condition_recognition_models}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1a323b" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#27272f" />
                     <XAxis dataKey="model" stroke="#64748b" fontSize={11} />
                     <YAxis stroke="#64748b" fontSize={11} domain={[80, 100]} />
-                    <Tooltip contentStyle={{ background: '#071014', border: '1px solid #1a323b', borderRadius: 8 }} />
+                    <Tooltip contentStyle={{ background: '#111115', border: '1px solid #27272f', borderRadius: 8 }} />
                     <Bar dataKey="accuracy" name="Accuracy (%)" fill="#22d3ee" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -236,14 +236,14 @@ export default function AnalyticsPage() {
             </div>
 
             <div className="panel p-5">
-              <h3 className="text-sm font-semibold text-white mb-4">Reported Detection AP@0.5 (%) — Table 10</h3>
+              <h3 className="text-sm font-semibold text-white mb-4">Reported Detection AP@0.5 (%) â€” Table 10</h3>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={bp.detection_models}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1a323b" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#27272f" />
                     <XAxis dataKey="model" stroke="#64748b" fontSize={11} />
                     <YAxis stroke="#64748b" fontSize={11} domain={[0, 100]} />
-                    <Tooltip contentStyle={{ background: '#071014', border: '1px solid #1a323b', borderRadius: 8 }} />
+                    <Tooltip contentStyle={{ background: '#111115', border: '1px solid #27272f', borderRadius: 8 }} />
                     <Bar dataKey="ap50" name="AP0.5 (%)" fill="#0d9488" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -251,14 +251,14 @@ export default function AnalyticsPage() {
             </div>
 
             <div className="panel p-5 xl:col-span-2">
-              <h3 className="text-sm font-semibold text-white mb-4">Reported Binocular Stereo Ranging Relative Error (%) — Table 12</h3>
+              <h3 className="text-sm font-semibold text-white mb-4">Reported Binocular Stereo Ranging Relative Error (%) â€” Table 12</h3>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={bp.stereo_ranging_error}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1a323b" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#27272f" />
                     <XAxis dataKey="distance_m" stroke="#64748b" fontSize={11} unit=" m" />
                     <YAxis stroke="#64748b" fontSize={11} unit="%" />
-                    <Tooltip contentStyle={{ background: '#071014', border: '1px solid #1a323b', borderRadius: 8 }} />
+                    <Tooltip contentStyle={{ background: '#111115', border: '1px solid #27272f', borderRadius: 8 }} />
                     <Bar dataKey="relative_error_pct" name="Relative Error (%)" fill="#fbbf24" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>

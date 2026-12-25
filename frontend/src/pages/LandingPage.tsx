@@ -84,40 +84,40 @@ export default function LandingPage() {
   const precision = metrics['metrics/precision(B)'];
 
   return (
-    <div className="min-h-screen bg-[#04090b] text-[#eef6f8] selection:bg-cyan-500/30">
+    <div className="min-h-screen bg-[#09090b] text-zinc-50 selection:bg-indigo-500/30">
       <CursorAura />
       {/* Ambient backdrop */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-40 left-1/4 h-[520px] w-[520px] rounded-full bg-cyan-500/10 blur-[130px]" />
-        <div className="absolute top-1/3 right-1/6 h-[420px] w-[420px] rounded-full bg-teal-600/10 blur-[130px]" />
+        <div className="absolute -top-40 left-1/4 h-[520px] w-[520px] rounded-full bg-indigo-500/15 blur-[130px]" />
+        <div className="absolute top-1/3 right-1/6 h-[420px] w-[420px] rounded-full bg-violet-600/12 blur-[130px]" />
       </div>
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#1a323b]/80 bg-[#04090b]/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090b]/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-400/40 bg-gradient-to-br from-teal-700/50 to-cyan-500/20">
-              <ScanLine className="h-5 w-5 text-cyan-300" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-indigo-400/40 bg-gradient-to-br from-indigo-600/35 to-violet-500/20">
+              <ScanLine className="h-5 w-5 text-indigo-300" />
             </div>
             <div>
               <span className="text-sm font-semibold tracking-wide text-white">
-                RoadGuard <span className="text-cyan-400">AI</span>
+                RoadGuard <span className="text-indigo-400">AI</span>
               </span>
-              <p className="text-[10px] uppercase tracking-[0.14em] text-slate-400">
+              <p className="text-[10px] uppercase tracking-[0.14em] text-zinc-400">
                 Pothole Intelligence
               </p>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-6 text-xs font-medium text-slate-300 md:flex">
-            <a href="#features" className="hover:text-cyan-300 transition-colors">Capabilities</a>
-            <a href="#pipeline" className="hover:text-cyan-300 transition-colors">Pipeline</a>
-            <Link to="/analytics" className="hover:text-cyan-300 transition-colors">Model &amp; Paper</Link>
-            <Link to="/map" className="hover:text-cyan-300 transition-colors">Damage Map</Link>
+          <nav className="hidden items-center gap-6 text-xs font-medium text-zinc-300 md:flex">
+            <a href="#features" className="hover:text-indigo-300 transition-colors">Capabilities</a>
+            <a href="#pipeline" className="hover:text-indigo-300 transition-colors">Pipeline</a>
+            <Link to="/analytics" className="hover:text-indigo-300 transition-colors">Model &amp; Paper</Link>
+            <Link to="/map" className="hover:text-indigo-300 transition-colors">Damage Map</Link>
           </nav>
 
           <div className="flex items-center gap-3">
-            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#1a323b] bg-[#081216] px-2.5 py-1 text-[11px] text-slate-300">
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-[#14141a] px-2.5 py-1 text-[11px] text-zinc-300">
               <span className={`h-1.5 w-1.5 rounded-full ${health?.model_loaded ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
               {health?.model_loaded ? 'best.pt Online' : 'Local / API'}
             </span>
@@ -138,21 +138,21 @@ export default function LandingPage() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-6 lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-cyan-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-indigo-300">
               <Sparkles className="h-3.5 w-3.5" />
               AI-Powered Road Infrastructure Intelligence
             </div>
 
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
               <KineticText text="Intelligent Pothole Detection &" />
-              <span className="bg-gradient-to-r from-cyan-300 via-teal-300 to-emerald-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-indigo-300 via-violet-300 to-sky-300 bg-clip-text text-transparent">
                 Road Safety Monitoring
               </span>
             </h1>
 
-            <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
               Production computer-vision platform powered by our trained{' '}
-              <span className="font-mono text-cyan-300">YOLOv8n (best.pt)</span> detector, binocular{' '}
+              <span className="font-mono text-indigo-300">YOLOv8n (best.pt)</span> detector, binocular{' '}
               <span className="text-white font-medium">StereoSGBM</span> depth ranging, video stream
               analytics, and geospatial Leaflet mapping.
             </p>
@@ -181,9 +181,9 @@ export default function LandingPage() {
             transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <SpotlightCard className="p-5 shadow-2xl shadow-cyan-950/30">
-              <div className="flex items-center justify-between border-b border-[#1a323b] pb-3">
-                <div className="flex items-center gap-2 text-xs font-mono text-cyan-300">
+            <SpotlightCard className="p-5 shadow-2xl shadow-indigo-950/30">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                <div className="flex items-center gap-2 text-xs font-mono text-indigo-300">
                   <Cpu className="h-4 w-4" />
                   ACTIVE CHECKPOINT // best.pt
                 </div>
@@ -200,7 +200,7 @@ export default function LandingPage() {
                   <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
                     Preset Mode
                   </span>
-                  <div className="inline-flex rounded-full border border-[#1a323b] bg-[#04090b] p-0.5">
+                  <div className="inline-flex rounded-full border border-white/[0.1] bg-[#09090b] p-0.5">
                     {(['gather', 'scanner', 'blueprint'] as SwarmPreset[]).map((p) => (
                       <button
                         key={p}
@@ -208,8 +208,8 @@ export default function LandingPage() {
                         onClick={() => setSwarmPreset(p)}
                         className={`rounded-full px-2.5 py-0.5 text-[10px] font-mono uppercase transition-colors ${
                           swarmPreset === p
-                            ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                            : 'text-slate-400 hover:text-white border border-transparent'
+                            ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-400/40'
+                            : 'text-zinc-400 hover:text-white border border-transparent'
                         }`}
                       >
                         {p}
@@ -323,15 +323,15 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-[#1a323b] bg-[#050b0e] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <footer className="relative z-10 border-t border-white/[0.08] bg-[#09090b] py-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 text-xs text-zinc-400 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-cyan-400" />
+            <ShieldCheck className="h-4 w-4 text-indigo-400" />
             <span>
-              <strong className="text-slate-200">RoadGuard AI</strong> · Intelligent Pothole Detection &amp; Road Safety Monitoring
+              <strong className="text-zinc-200">RoadGuard AI</strong> · Intelligent Pothole Detection &amp; Road Safety Monitoring
             </span>
           </div>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-zinc-500">
             Base Paper: Guan et al. (2025), DOI: 10.1016/j.jtte.2024.08.001
           </p>
         </div>
