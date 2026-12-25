@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Download, FileJson, FileSpreadsheet, FileText, MapPin, Trash2, X } from 'lucide-react';
 import { mediaUrl, reportDownloadUrl, updateDetectionLocation } from '../services/api';
@@ -66,7 +66,7 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-0.5 font-mono">
-              ID: {record.id} Â· {new Date(record.created_at).toLocaleString()}
+              ID: {record.id} · {new Date(record.created_at).toLocaleString()}
             </p>
           </div>
           <button onClick={onClose} className="p-2 rounded hover:bg-[#0f1f26] text-slate-400 hover:text-white">
@@ -88,14 +88,14 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
             <div className="p-3 rounded-lg bg-[#16161d] border border-[#27272f]">
               <p className="text-[10px] uppercase tracking-wider text-slate-400">Avg / Max Conf.</p>
               <p className="text-sm font-medium text-white mt-1 tabular-nums">
-                {record.avg_confidence != null ? `${(record.avg_confidence * 100).toFixed(1)}%` : 'â€”'} /{' '}
-                {record.max_confidence != null ? `${(record.max_confidence * 100).toFixed(1)}%` : 'â€”'}
+                {record.avg_confidence != null ? `${(record.avg_confidence * 100).toFixed(1)}%` : '—'} /{' '}
+                {record.max_confidence != null ? `${(record.max_confidence * 100).toFixed(1)}%` : '—'}
               </p>
             </div>
             <div className="p-3 rounded-lg bg-[#16161d] border border-[#27272f]">
               <p className="text-[10px] uppercase tracking-wider text-slate-400">Latency</p>
               <p className="text-sm font-medium text-white mt-1 tabular-nums">
-                {record.processing_time_ms != null ? `${record.processing_time_ms.toFixed(1)} ms` : 'â€”'}
+                {record.processing_time_ms != null ? `${record.processing_time_ms.toFixed(1)} ms` : '—'}
               </p>
             </div>
           </div>
@@ -179,7 +179,7 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
           {/* Bounding box table */}
           <div>
             <p className="text-xs uppercase tracking-wider text-slate-400 mb-2">
-              Detected Regions ({record.detections?.length ?? 0}) Â· Severity Method: <span className="text-cyan-300 font-mono">{record.severity_method}</span>
+              Detected Regions ({record.detections?.length ?? 0}) · Severity Method: <span className="text-cyan-300 font-mono">{record.severity_method}</span>
             </p>
             <div className="overflow-x-auto rounded-lg border border-[#27272f]">
               <table className="w-full text-xs">
@@ -207,7 +207,7 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
                         </td>
                         <td className="px-3 py-2 font-mono text-slate-300">{(d.bbox.area_ratio * 100).toFixed(2)}%</td>
                         <td className="px-3 py-2 font-mono text-slate-300">
-                          {d.estimated_distance_m != null ? `${d.estimated_distance_m.toFixed(2)} m` : 'â€”'}
+                          {d.estimated_distance_m != null ? `${d.estimated_distance_m.toFixed(2)} m` : '—'}
                         </td>
                       </tr>
                     ))

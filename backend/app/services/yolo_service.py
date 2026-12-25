@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -19,6 +20,16 @@ from app.services.severity_service import (
 logger = logging.getLogger(__name__)
 
 
+def _running_on_hf_zerogpu() -> bool:
+    if os.getenv("SPACES_ZERO_GPU") or os.getenv("SPACE_ID"):
+        return True
+    try:
+        import spaces  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
 class YOLOService:
     """Loads best.pt once, caches metadata & training curves, and performs inference."""
 
@@ -27,7 +38,11 @@ class YOLOService:
         self._model_path: Path = MODEL_PATH
         self._loaded: bool = False
         self._load_error: Optional[str] = None
-        self._device: str = "cuda:0" if torch.cuda.is_available() else "cpu"
+        # ZeroGPU only permits CUDA inside @spaces.GPU Gradio callbacks, so FastAPI routes run on CPU
+        if _running_on_hf_zerogpu():
+            self._device: str = "cpu"
+        else:
+            self._device: str = "cuda:0" if torch.cuda.is_available() else "cpu"
         self._class_names: Dict[int, str] = {}
         self._metadata: Dict[str, Any] = {}
         self._training_curve: List[Dict[str, Any]] = []

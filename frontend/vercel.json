@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "https://ranhasy-roadguard-ai-backend.hf.space/gradio_api/api/$1"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

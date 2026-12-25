@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Camera, CameraOff, Save, Video } from 'lucide-react';
 import { PageTransition } from '../components/ui/PageTransition';
 import { LocationPicker } from '../components/LocationPicker';
@@ -61,7 +61,7 @@ export default function LiveDetectionPage() {
       ctx.lineWidth = 2.5;
       ctx.strokeRect(x, y, w, h);
 
-      const label = `#${d.detection_id} ${d.class_name} ${(d.confidence * 100).toFixed(0)}% Â· ${d.severity.toUpperCase()}`;
+      const label = `#${d.detection_id} ${d.class_name} ${(d.confidence * 100).toFixed(0)}% · ${d.severity.toUpperCase()}`;
       ctx.font = 'bold 13px Inter, system-ui, sans-serif';
       const tw = ctx.measureText(label).width;
       const ly = y > 24 ? y - 22 : y + 2;
@@ -270,7 +270,7 @@ export default function LiveDetectionPage() {
                 className="w-full accent-cyan-400"
               />
               <p className="text-[11px] text-slate-500 mt-1">
-                On CPU inference, 700â€“1200 ms keeps frame updates smooth.
+                On CPU inference, 700–1200 ms keeps frame updates smooth.
               </p>
             </div>
           </div>
@@ -289,7 +289,7 @@ export default function LiveDetectionPage() {
               <div className="p-2.5 rounded bg-[#16161d] border border-[#27272f]">
                 <p className="text-slate-400 text-[10px] uppercase">Last Latency</p>
                 <p className="text-sm font-semibold text-white tabular-nums mt-0.5">
-                  {lastResult ? `${lastResult.processing_time_ms.toFixed(0)} ms` : 'â€”'}
+                  {lastResult ? `${lastResult.processing_time_ms.toFixed(0)} ms` : '—'}
                 </p>
               </div>
               <div className="p-2.5 rounded bg-[#16161d] border border-[#27272f]">

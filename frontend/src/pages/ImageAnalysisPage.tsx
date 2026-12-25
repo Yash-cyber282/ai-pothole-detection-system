@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -191,7 +191,7 @@ export default function ImageAnalysisPage() {
                   )}
                   <img src={singlePreview} alt="Preview" className="max-h-72 mx-auto rounded-lg border border-[#27272f] object-contain" />
                   <p className="text-xs text-slate-300 font-mono">
-                    {singleFile?.name} Â· {((singleFile?.size || 0) / 1024).toFixed(1)} KB
+                    {singleFile?.name} · {((singleFile?.size || 0) / 1024).toFixed(1)} KB
                   </p>
                   <p className="text-[11px] text-cyan-400">Click or drop another image to replace</p>
                 </div>
@@ -199,7 +199,7 @@ export default function ImageAnalysisPage() {
                 <div className="py-8 space-y-3">
                   <Upload className="w-8 h-8 mx-auto text-cyan-400" />
                   <p className="text-sm font-medium text-white">Drop a road image here, or click to browse</p>
-                  <p className="text-xs text-slate-500">Supports JPG, JPEG, PNG, WEBP, BMP Â· EXIF GPS auto-extracted if present</p>
+                  <p className="text-xs text-slate-500">Supports JPG, JPEG, PNG, WEBP, BMP · EXIF GPS auto-extracted if present</p>
                 </div>
               )}
             </div>
@@ -207,7 +207,7 @@ export default function ImageAnalysisPage() {
             <div className="space-y-3">
               <p className="text-xs text-slate-400 leading-relaxed">
                 Implements the binocular ranging pipeline from Guan et al. (2025) Sec. 3.4: upload a rectified Left &amp; Right camera pair.
-                YOLOv8n detects potholes on the Left view while OpenCV StereoSGBM estimates disparity and distance (<span className="font-mono text-cyan-300">Z = bÂ·f / d</span>).
+                YOLOv8n detects potholes on the Left view while OpenCV StereoSGBM estimates disparity and distance (<span className="font-mono text-cyan-300">Z = b·f / d</span>).
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
@@ -345,7 +345,7 @@ export default function ImageAnalysisPage() {
                   <SeverityBadge severity={result.severity} />
                 </div>
                 <p className="text-xs text-slate-400">
-                  {result.road_condition} Â· {result.num_detections} region(s) Â· {result.processing_time_ms?.toFixed(1)} ms Â· Method:{' '}
+                  {result.road_condition} · {result.num_detections} region(s) · {result.processing_time_ms?.toFixed(1)} ms · Method:{' '}
                   <span className="font-mono text-cyan-300">{result.severity_method}</span>
                 </p>
               </div>
@@ -400,7 +400,7 @@ export default function ImageAnalysisPage() {
             {result.depth_map_url && (
               <div>
                 <p className="text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">
-                  Estimated Depth Map (Median: {result.stereo_summary?.median_distance_m ?? 'â€”'} m Â· Valid: {((result.stereo_summary?.valid_disparity_ratio || 0) * 100).toFixed(1)}%)
+                  Estimated Depth Map (Median: {result.stereo_summary?.median_distance_m ?? '—'} m · Valid: {((result.stereo_summary?.valid_disparity_ratio || 0) * 100).toFixed(1)}%)
                 </p>
                 <img src={mediaUrl(result.depth_map_url)} alt="Depth map" className="w-full max-h-[340px] object-contain rounded-lg border border-teal-500/40 bg-black" />
               </div>
@@ -435,11 +435,11 @@ export default function ImageAnalysisPage() {
                       </td>
                       <td className="px-3 py-2 font-mono text-slate-300">{(d.bbox.area_ratio * 100).toFixed(2)}%</td>
                       <td className="px-3 py-2 font-mono text-slate-300">
-                        {d.estimated_distance_m != null ? `${d.estimated_distance_m.toFixed(2)} m` : 'â€”'}
+                        {d.estimated_distance_m != null ? `${d.estimated_distance_m.toFixed(2)} m` : '—'}
                       </td>
                       <td className="px-3 py-2 font-mono text-slate-400">
-                        {d.estimated_width_cm != null ? `${d.estimated_width_cm.toFixed(1)} cm` : 'â€”'} /{' '}
-                        {d.estimated_depth_cm != null ? `${d.estimated_depth_cm.toFixed(1)} cm` : 'â€”'}
+                        {d.estimated_width_cm != null ? `${d.estimated_width_cm.toFixed(1)} cm` : '—'} /{' '}
+                        {d.estimated_depth_cm != null ? `${d.estimated_depth_cm.toFixed(1)} cm` : '—'}
                       </td>
                     </tr>
                   ))

@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Eye, Film, MapPin, Search, Trash2 } from 'lucide-react';
 import { PageTransition } from '../components/ui/PageTransition';
 import { TableSkeleton } from '../components/ui/Skeleton';
@@ -172,7 +172,7 @@ export default function DetectionHistoryPage() {
                     <td className="px-4 py-2.5 uppercase font-mono text-[10px] text-slate-300">{r.source_type}</td>
                     <td className="px-4 py-2.5 font-mono text-cyan-300">{r.num_detections}</td>
                     <td className="px-4 py-2.5 font-mono text-slate-200">
-                      {r.max_confidence != null ? `${(r.max_confidence * 100).toFixed(1)}%` : 'â€”'}
+                      {r.max_confidence != null ? `${(r.max_confidence * 100).toFixed(1)}%` : '—'}
                     </td>
                     <td className="px-4 py-2.5"><SeverityBadge severity={r.severity} /></td>
                     <td className="px-4 py-2.5">
