@@ -16,6 +16,9 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import { DepthSwarmCanvas, type SwarmPreset } from '../components/ui/DepthSwarmCanvas';
+import { KineticText } from '../components/ui/KineticText';
+import { CursorAura } from '../components/ui/CursorAura';
 import { SpotlightCard } from '../components/ui/SpotlightCard';
 import { getHealth, getModelInfo } from '../services/api';
 import type { HealthResponse, ModelInfoResponse } from '../types';
@@ -69,6 +72,7 @@ const PIPELINE = [
 export default function LandingPage() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [modelInfo, setModelInfo] = useState<ModelInfoResponse | null>(null);
+  const [swarmPreset, setSwarmPreset] = useState<SwarmPreset>('gather');
 
   useEffect(() => {
     getHealth().then(setHealth).catch(() => null);
@@ -81,6 +85,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-[#04090b] text-[#eef6f8] selection:bg-cyan-500/30">
+      <CursorAura />
       {/* Ambient backdrop */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -top-40 left-1/4 h-[520px] w-[520px] rounded-full bg-cyan-500/10 blur-[130px]" />
@@ -139,7 +144,7 @@ export default function LandingPage() {
             </div>
 
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
-              Intelligent Pothole Detection &amp;{' '}
+              <KineticText text="Intelligent Pothole Detection &" />
               <span className="bg-gradient-to-r from-cyan-300 via-teal-300 to-emerald-300 bg-clip-text text-transparent">
                 Road Safety Monitoring
               </span>
@@ -188,22 +193,30 @@ export default function LandingPage() {
                 </span>
               </div>
 
-              {/* Simulated scanning preview box (clearly labeled HUD schematic) */}
-              <div className="relative my-4 h-44 overflow-hidden rounded-lg border border-[#1a323b] bg-[#04090b] grid-overlay flex items-center justify-center">
-                <motion.div
-                  animate={{ y: ['-100%', '220%'] }}
-                  transition={{ duration: 2.6, repeat: Infinity, ease: 'linear' }}
-                  className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-transparent via-cyan-400/20 to-transparent"
-                />
-                <div className="relative border-2 border-cyan-400/80 px-5 py-3 rounded-sm bg-cyan-500/5">
-                  <span className="absolute -top-5 left-0 bg-cyan-400 px-1.5 py-0.5 text-[10px] font-mono font-bold text-[#04090b]">
-                    pothole · YOLOv8n
+              {/* Interactive Depth-Swarm Point Cloud Visualizer (GetLayers-inspired) */}
+              <div className="my-4 space-y-2.5">
+                <DepthSwarmCanvas preset={swarmPreset} />
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                    Preset Mode
                   </span>
-                  <p className="text-xs font-mono text-slate-300">640 × 640 · StereoSGBM Ready</p>
+                  <div className="inline-flex rounded-full border border-[#1a323b] bg-[#04090b] p-0.5">
+                    {(['gather', 'scanner', 'blueprint'] as SwarmPreset[]).map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => setSwarmPreset(p)}
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-mono uppercase transition-colors ${
+                          swarmPreset === p
+                            ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
+                            : 'text-slate-400 hover:text-white border border-transparent'
+                        }`}
+                      >
+                        {p}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <span className="absolute bottom-2 right-2.5 text-[10px] font-mono text-slate-500">
-                  HUD Schematic
-                </span>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 text-xs">
