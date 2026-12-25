@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { DepthSwarmCanvas, type SwarmPreset } from '../components/ui/DepthSwarmCanvas';
 import { KineticText } from '../components/ui/KineticText';
+import { CursorAura } from '../components/ui/CursorAura';
 import { SpotlightCard } from '../components/ui/SpotlightCard';
 import { getHealth, getModelInfo } from '../services/api';
 import type { HealthResponse, ModelInfoResponse } from '../types';
@@ -84,9 +85,11 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-50 selection:bg-indigo-500/30">
-      {/* Subtle top ambient glow */}
+      <CursorAura />
+      {/* Ambient backdrop */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-48 left-1/3 h-[460px] w-[460px] rounded-full bg-indigo-500/12 blur-[140px]" />
+        <div className="absolute -top-40 left-1/4 h-[520px] w-[520px] rounded-full bg-indigo-500/15 blur-[130px]" />
+        <div className="absolute top-1/3 right-1/6 h-[420px] w-[420px] rounded-full bg-violet-600/12 blur-[130px]" />
       </div>
 
       {/* Top Navigation */}

@@ -317,15 +317,9 @@ export default function ImageAnalysisPage() {
             </div>
           )}
 
-          <details className="panel p-4 group">
-            <summary className="cursor-pointer text-sm font-medium text-white list-none flex items-center justify-between">
-              <span>Location Tagging (Optional)</span>
-              <span className="text-xs text-zinc-400 group-open:hidden">Expand</span>
-            </summary>
-            <div className="pt-3 mt-3 border-t border-white/[0.08]">
-              <LocationPicker value={location} onChange={setLocation} />
-            </div>
-          </details>
+          <div className="panel p-4">
+            <LocationPicker value={location} onChange={setLocation} />
+          </div>
         </div>
       </div>
 
