@@ -1,0 +1,89 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #04090b;
+    color: #eef6f8;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #04090b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1a323b;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0d9488;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-[#081216]/90 border border-[#1a323b] rounded-lg backdrop-blur-sm;
+  }
+
+  .panel-header {
+    @apply px-4 py-3 border-b border-[#1a323b] flex items-center justify-between gap-3;
+  }
+
+  .btn-cyber {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium
+           bg-gradient-to-r from-teal-700 to-cyan-600 text-white
+           hover:from-teal-600 hover:to-cyan-500
+           border border-cyan-400/30 shadow-sm shadow-cyan-500/10
+           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-md text-sm font-medium
+           bg-[#0b161b] text-slate-300 border border-[#1a323b]
+           hover:border-cyan-400/50 hover:text-cyan-300
+           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-dark {
+    @apply bg-[#04090b] border border-[#1a323b] rounded-md px-3 py-2 text-sm text-slate-100
+           placeholder:text-slate-500 focus:outline-none focus:border-cyan-400/70 focus:ring-1 focus:ring-cyan-400/30
+           transition-colors;
+  }
+
+  .grid-overlay {
+    background-image:
+      linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+}
+
+/* Dark Leaflet map polish */
+.leaflet-container {
+  background: #04090b;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #09151a;
+  color: #eef6f8;
+  border: 1px solid #1a323b;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+}
+.leaflet-popup-close-button:hover {
+  color: #22d3ee !important;
+}
