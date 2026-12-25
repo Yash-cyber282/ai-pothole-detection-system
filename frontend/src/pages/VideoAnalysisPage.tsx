@@ -18,6 +18,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { PageTransition } from '../components/ui/PageTransition';
 import { LocationPicker } from '../components/LocationPicker';
 import { SeverityBadge } from '../components/SeverityBadge';
 import { detectVideo, mediaUrl, reportDownloadUrl } from '../services/api';
@@ -61,7 +62,8 @@ export default function VideoAnalysisPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <PageTransition>
+      <div className="space-y-6">
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
         <div className="panel p-5 xl:col-span-2 space-y-4">
           <div
@@ -241,5 +243,6 @@ export default function VideoAnalysisPage() {
         </section>
       )}
     </div>
+    </PageTransition>
   );
 }

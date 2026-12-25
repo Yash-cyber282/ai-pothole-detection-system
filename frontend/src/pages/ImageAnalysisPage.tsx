@@ -12,7 +12,9 @@ import {
   RotateCcw,
   Upload,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { LocationPicker } from '../components/LocationPicker';
+import { PageTransition } from '../components/ui/PageTransition';
 import { SeverityBadge } from '../components/SeverityBadge';
 import { detectImage, detectStereo, mediaUrl, reportDownloadUrl } from '../services/api';
 import type { DetectionRecord, LocationInput } from '../types';
@@ -115,7 +117,8 @@ export default function ImageAnalysisPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <PageTransition>
+      <div className="space-y-6">
       {/* Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="inline-flex rounded-lg border border-[#1a323b] bg-[#071014] p-1">
@@ -178,7 +181,14 @@ export default function ImageAnalysisPage() {
                 }}
               />
               {singlePreview ? (
-                <div className="space-y-3">
+                <div className="relative space-y-3 overflow-hidden rounded-lg">
+                  {loading && (
+                    <motion.div
+                      animate={{ y: ['-100%', '220%'] }}
+                      transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-transparent via-cyan-400/30 to-transparent"
+                    />
+                  )}
                   <img src={singlePreview} alt="Preview" className="max-h-72 mx-auto rounded-lg border border-[#1a323b] object-contain" />
                   <p className="text-xs text-slate-300 font-mono">
                     {singleFile?.name} · {((singleFile?.size || 0) / 1024).toFixed(1)} KB
@@ -451,5 +461,6 @@ export default function ImageAnalysisPage() {
         </section>
       )}
     </div>
+    </PageTransition>
   );
 }

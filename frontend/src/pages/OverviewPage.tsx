@@ -12,6 +12,7 @@ import {
   MapPin,
   ShieldCheck,
 } from 'lucide-react';
+import { PageTransition } from '../components/ui/PageTransition';
 import { MetricCard } from '../components/MetricCard';
 import { SeverityBadge } from '../components/SeverityBadge';
 import { getAnalytics, getModelInfo, listDetections, mediaUrl } from '../services/api';
@@ -52,7 +53,8 @@ export default function OverviewPage() {
   const metrics = modelInfo?.training_metrics || {};
 
   return (
-    <div className="space-y-6">
+    <PageTransition>
+      <div className="space-y-6">
       {/* Hero Banner */}
       <section className="panel p-6 sm:p-7 relative overflow-hidden bg-gradient-to-br from-[#071820] via-[#071217] to-[#050b0e]">
         <div className="absolute right-0 top-0 w-96 h-96 bg-cyan-500/10 blur-3xl rounded-full pointer-events-none" />
@@ -256,5 +258,6 @@ export default function OverviewPage() {
         </section>
       </div>
     </div>
+    </PageTransition>
   );
 }

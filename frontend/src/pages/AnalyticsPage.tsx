@@ -15,6 +15,8 @@ import {
   YAxis,
 } from 'recharts';
 import { Activity, BookOpen, Cpu } from 'lucide-react';
+import { PageTransition } from '../components/ui/PageTransition';
+import { Skeleton } from '../components/ui/Skeleton';
 import { getAnalytics } from '../services/api';
 import type { AnalyticsResponse } from '../types';
 
@@ -42,13 +44,21 @@ export default function AnalyticsPage() {
     return <div className="p-4 rounded-lg border border-rose-500/40 bg-rose-500/10 text-sm text-rose-300">{error}</div>;
   }
   if (!data) {
-    return <div className="p-10 text-center text-sm text-slate-400">Loading analytics telemetry...</div>;
+    return (
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+        <Skeleton className="h-72 w-full" />
+        <Skeleton className="h-72 w-full" />
+        <Skeleton className="h-72 w-full" />
+        <Skeleton className="h-72 w-full" />
+      </div>
+    );
   }
 
   const bp = data.base_paper_benchmarks;
 
   return (
-    <div className="space-y-6">
+    <PageTransition>
+      <div className="space-y-6">
       {/* Tabs */}
       <div className="inline-flex flex-wrap rounded-lg border border-[#1a323b] bg-[#071014] p-1 gap-1">
         <button
@@ -258,5 +268,6 @@ export default function AnalyticsPage() {
         </div>
       )}
     </div>
+    </PageTransition>
   );
 }

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Camera, CameraOff, Save, Video } from 'lucide-react';
+import { PageTransition } from '../components/ui/PageTransition';
 import { LocationPicker } from '../components/LocationPicker';
 import { SeverityBadge } from '../components/SeverityBadge';
 import { detectLiveFrame } from '../services/api';
@@ -166,7 +167,8 @@ export default function LiveDetectionPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <PageTransition>
+      <div className="space-y-5">
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
         {/* Live Feed Viewport */}
         <div className="panel xl:col-span-2 overflow-hidden">
@@ -305,5 +307,6 @@ export default function LiveDetectionPage() {
         </div>
       </div>
     </div>
+    </PageTransition>
   );
 }

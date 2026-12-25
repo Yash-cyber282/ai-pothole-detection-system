@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { Download, FileJson, FileSpreadsheet, FileText, MapPin, Trash2, X } from 'lucide-react';
 import { mediaUrl, reportDownloadUrl, updateDetectionLocation } from '../services/api';
 import type { DetectionRecord } from '../types';
@@ -42,8 +43,16 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={onClose}>
-      <div
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 8 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         className="w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-[#071014] border border-[#1a323b] rounded-xl shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -231,7 +240,7 @@ export function DetectionModal({ record, onClose, onDelete, onUpdated }: Detecti
             {locMsg && <p className="text-[11px] text-cyan-300">{locMsg}</p>}
           </form>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

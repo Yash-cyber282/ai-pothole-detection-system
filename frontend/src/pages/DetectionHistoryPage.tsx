@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Eye, Film, MapPin, Search, Trash2 } from 'lucide-react';
+import { PageTransition } from '../components/ui/PageTransition';
+import { TableSkeleton } from '../components/ui/Skeleton';
 import { DetectionModal } from '../components/DetectionModal';
 import { SeverityBadge } from '../components/SeverityBadge';
 import { deleteDetection, getDetection, listDetections, mediaUrl } from '../services/api';
@@ -64,7 +66,8 @@ export default function DetectionHistoryPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <PageTransition>
+      <div className="space-y-5">
       {/* Filters */}
       <div className="panel p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <div className="relative lg:col-span-2">
@@ -136,7 +139,9 @@ export default function DetectionHistoryPage() {
             <tbody className="divide-y divide-[#1a323b]">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-slate-500">Loading detection history...</td>
+                  <td colSpan={8} className="p-0">
+                    <TableSkeleton rows={5} />
+                  </td>
                 </tr>
               ) : items.length === 0 ? (
                 <tr>
@@ -213,5 +218,6 @@ export default function DetectionHistoryPage() {
         />
       )}
     </div>
+    </PageTransition>
   );
 }

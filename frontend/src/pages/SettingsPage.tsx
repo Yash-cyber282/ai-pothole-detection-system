@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Cpu, Save, Server } from 'lucide-react';
+import { PageTransition } from '../components/ui/PageTransition';
 import { getHealth, getModelInfo, getSettings, updateSettings } from '../services/api';
 import type { HealthResponse, ModelInfoResponse, SettingsPayload } from '../types';
 
@@ -39,7 +40,8 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <PageTransition>
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
       <form onSubmit={handleSave} className="panel p-5 xl:col-span-2 space-y-5">
         <h2 className="text-sm font-semibold text-white">Detection &amp; Stereo Camera Defaults</h2>
 
@@ -185,5 +187,6 @@ export default function SettingsPage() {
         </div>
       </div>
     </div>
+    </PageTransition>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet';
 import { MapPin, RefreshCw } from 'lucide-react';
+import { PageTransition } from '../components/ui/PageTransition';
 import { DetectionModal } from '../components/DetectionModal';
 import { SeverityBadge } from '../components/SeverityBadge';
 import { getDetection, listDetections, mediaUrl } from '../services/api';
@@ -69,7 +70,8 @@ export default function RoadDamageMapPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <PageTransition>
+      <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 flex-wrap">
           <span className="text-xs text-slate-400">Filter severity:</span>
@@ -205,5 +207,6 @@ export default function RoadDamageMapPage() {
         />
       )}
     </div>
+    </PageTransition>
   );
 }
