@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import tempfile
 from pathlib import Path
 from typing import List
 
@@ -15,11 +16,18 @@ PROJECT_ROOT = BASE_DIR.parent  # project root
 load_dotenv(BASE_DIR / ".env")
 load_dotenv(PROJECT_ROOT / ".env", override=False)
 
-# Writable config dirs for Ultralytics / Matplotlib (prevents AppData permission errors in restricted envs)
-CACHE_DIR = PROJECT_ROOT / ".cache"
-CACHE_DIR.mkdir(parents=True, exist_ok=True)
-(CACHE_DIR / "ultralytics").mkdir(parents=True, exist_ok=True)
-(CACHE_DIR / "matplotlib").mkdir(parents=True, exist_ok=True)
+# Writable config dirs for Ultralytics / Matplotlib (falls back to temp dir in containers)
+_tmp_cache = Path(tempfile.gettempdir()) / "roadguard_cache"
+try:
+    CACHE_DIR = PROJECT_ROOT / ".cache"
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    (CACHE_DIR / "ultralytics").mkdir(parents=True, exist_ok=True)
+    (CACHE_DIR / "matplotlib").mkdir(parents=True, exist_ok=True)
+except OSError:
+    CACHE_DIR = _tmp_cache
+    (CACHE_DIR / "ultralytics").mkdir(parents=True, exist_ok=True)
+    (CACHE_DIR / "matplotlib").mkdir(parents=True, exist_ok=True)
+
 os.environ.setdefault("YOLO_CONFIG_DIR", str(CACHE_DIR / "ultralytics"))
 os.environ.setdefault("MPLCONFIGDIR", str(CACHE_DIR / "matplotlib"))
 
@@ -84,7 +92,7 @@ CORS_ORIGINS: List[str] = [
     origin.strip()
     for origin in os.getenv(
         "CORS_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000",
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000,https://ai-pothole-detection-system.vercel.app",
     ).split(",")
     if origin.strip()
 ]

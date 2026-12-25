@@ -28,7 +28,10 @@ async function parseResponse<T>(res: Response): Promise<T> {
       const data = await res.json();
       message = data.detail || data.error || message;
     } catch {
-      // ignore non-json error bodies
+      if (res.status === 405 && !API_BASE) {
+        message =
+          'Backend API is not connected on this deployed URL (HTTP 405). Set VITE_API_BASE_URL in Vercel to your FastAPI + best.pt server URL and redeploy, or run locally at http://localhost:8000/.';
+      }
     }
     throw new ApiError(message, res.status);
   }

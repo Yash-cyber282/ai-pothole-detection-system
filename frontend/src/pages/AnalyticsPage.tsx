@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -236,7 +236,7 @@ export default function AnalyticsPage() {
             </div>
 
             <div className="panel p-5">
-              <h3 className="text-sm font-semibold text-white mb-4">Reported Detection AP@0.5 (%) â€” Table 10</h3>
+              <h3 className="text-sm font-semibold text-white mb-4">Reported Detection AP@0.5 (%) — Table 10</h3>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={bp.detection_models}>
@@ -251,7 +251,7 @@ export default function AnalyticsPage() {
             </div>
 
             <div className="panel p-5 xl:col-span-2">
-              <h3 className="text-sm font-semibold text-white mb-4">Reported Binocular Stereo Ranging Relative Error (%) â€” Table 12</h3>
+              <h3 className="text-sm font-semibold text-white mb-4">Reported Binocular Stereo Ranging Relative Error (%) — Table 12</h3>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={bp.stereo_ranging_error}>

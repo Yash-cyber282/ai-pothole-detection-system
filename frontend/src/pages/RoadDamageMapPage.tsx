@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet';
 import { MapPin, RefreshCw } from 'lucide-react';
 import { PageTransition } from '../components/ui/PageTransition';
@@ -187,7 +187,7 @@ export default function RoadDamageMapPage() {
                     <SeverityBadge severity={r.severity} />
                   </div>
                   <p className="text-[11px] text-slate-400">
-                    {r.source_type.toUpperCase()} Â· {r.num_detections} box(es) Â· Click to assign GPS
+                    {r.source_type.toUpperCase()} · {r.num_detections} box(es) · Click to assign GPS
                   </p>
                 </button>
               ))

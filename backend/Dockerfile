@@ -13,7 +13,12 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
-RUN mkdir -p uploads results app/database
+# Copies best.pt when uploaded alongside Dockerfile (e.g., Hugging Face Spaces);
+# won't fail when best.pt is mounted via docker-compose volume instead.
+COPY best.pt* ./
+
+RUN mkdir -p uploads results app/database /tmp/ultralytics /tmp/matplotlib \
+    && chmod -R 777 uploads results app/database /tmp/ultralytics /tmp/matplotlib
 
 ENV YOLO_CONFIG_DIR=/tmp/ultralytics \
     MPLCONFIGDIR=/tmp/matplotlib \

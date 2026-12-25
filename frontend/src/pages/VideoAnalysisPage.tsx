@@ -1,4 +1,4 @@
-﻿import React, { useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   AlertTriangle,
   Download,
@@ -86,14 +86,14 @@ export default function VideoAnalysisPage() {
                 <Film className="w-9 h-9 mx-auto text-cyan-400" />
                 <p className="text-sm font-medium text-white">{videoFile.name}</p>
                 <p className="text-xs font-mono text-slate-400">
-                  {(videoFile.size / (1024 * 1024)).toFixed(2)} MB Â· Click to change video
+                  {(videoFile.size / (1024 * 1024)).toFixed(2)} MB · Click to change video
                 </p>
               </div>
             ) : (
               <div className="space-y-3 py-4">
                 <Upload className="w-8 h-8 mx-auto text-cyan-400" />
                 <p className="text-sm font-medium text-white">Upload a road video for frame-by-frame pothole detection</p>
-                <p className="text-xs text-slate-500">MP4, AVI, MOV, MKV, WEBM Â· Annotated H.264 video generated with OpenCV + FFmpeg</p>
+                <p className="text-xs text-slate-500">MP4, AVI, MOV, MKV, WEBM · Annotated H.264 video generated with OpenCV + FFmpeg</p>
               </div>
             )}
           </div>
@@ -166,8 +166,8 @@ export default function VideoAnalysisPage() {
                 <SeverityBadge severity={result.severity} />
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                {result.video_processed_frames} sampled frames ({result.video_duration_s}s @ {result.video_fps} fps) Â·{' '}
-                {result.video_frames_with_potholes} frames with potholes Â· Total boxes: {result.num_detections} Â·{' '}
+                {result.video_processed_frames} sampled frames ({result.video_duration_s}s @ {result.video_fps} fps) ·{' '}
+                {result.video_frames_with_potholes} frames with potholes · Total boxes: {result.num_detections} ·{' '}
                 Processed in {((result.processing_time_ms || 0) / 1000).toFixed(1)}s
               </p>
             </div>
@@ -233,7 +233,7 @@ export default function VideoAnalysisPage() {
                     <img src={mediaUrl(kf.image_url)} alt={`Keyframe ${kf.timestamp_s}s`} className="w-full h-40 object-cover" />
                     <div className="p-2.5 flex items-center justify-between text-xs">
                       <span className="font-mono text-slate-300">t = {kf.timestamp_s.toFixed(2)}s</span>
-                      <span className="text-cyan-300">{kf.detections_count} box(es) Â· {(kf.max_confidence * 100).toFixed(0)}%</span>
+                      <span className="text-cyan-300">{kf.detections_count} box(es) · {(kf.max_confidence * 100).toFixed(0)}%</span>
                     </div>
                   </div>
                 ))}

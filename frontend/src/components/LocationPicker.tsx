@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { LocateFixed, MapPin, X } from 'lucide-react';
 import type { LocationInput } from '../types';
 
