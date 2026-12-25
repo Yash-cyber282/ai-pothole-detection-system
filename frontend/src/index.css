@@ -31,7 +31,7 @@
 
 @layer components {
   .panel {
-    @apply bg-[#111115]/90 border border-white/[0.08] rounded-xl backdrop-blur-md shadow-lg shadow-black/25;
+    @apply bg-[#111115] border border-white/[0.07] rounded-xl;
   }
 
   .panel-header {

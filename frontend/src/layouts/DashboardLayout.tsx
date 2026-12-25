@@ -134,8 +134,8 @@ export default function DashboardLayout() {
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 min-w-0 flex flex-col grid-overlay">
-        <header className="sticky top-0 z-20 h-16 px-4 sm:px-6 bg-[#09090b]/85 backdrop-blur-xl border-b border-white/[0.08] flex items-center justify-between gap-4">
+      <div className="flex-1 min-w-0 flex flex-col">
+        <header className="sticky top-0 z-20 h-14 px-4 sm:px-6 bg-[#09090b]/90 backdrop-blur-md border-b border-white/[0.07] flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -144,25 +144,16 @@ export default function DashboardLayout() {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="min-w-0">
-              <h1 className="text-base sm:text-lg font-semibold text-white truncate">
-                {currentItem?.label || 'Road Safety Monitoring'}
-              </h1>
-              <p className="text-[11px] text-zinc-400 hidden sm:block truncate">
-                AI-Based Pothole Detection &amp; Road Safety Monitoring System
-              </p>
-            </div>
+            <h1 className="text-base font-semibold text-white truncate">
+              {currentItem?.label || 'Overview'}
+            </h1>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div className="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-full border border-white/[0.1] bg-[#14141a] text-[11px] text-zinc-300">
-              <span className={`w-1.5 h-1.5 rounded-full ${health?.database_ok && !offline ? 'bg-indigo-400' : 'bg-amber-400'}`} />
-              DB: {offline ? 'unreachable' : health?.database_dialect || 'sqlite'}
-            </div>
-            <div className="flex items-center gap-2 px-2.5 py-1 rounded-full border border-white/[0.1] bg-[#14141a] text-[11px] text-zinc-300">
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07] text-xs text-zinc-300">
               <span className={`w-1.5 h-1.5 rounded-full ${modelReady ? 'bg-emerald-400' : 'bg-rose-400'}`} />
-              {offline ? 'API Offline' : modelReady ? 'Model Online' : 'Model Error'}
-            </div>
+              {offline ? 'Offline' : modelReady ? 'System Ready' : 'Degraded'}
+            </span>
           </div>
         </header>
 
