@@ -61,7 +61,7 @@ export default function OverviewPage() {
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded border border-cyan-500/35 bg-cyan-500/10 text-[11px] font-medium tracking-wider uppercase text-cyan-300">
-              NIT Jalandhar · CSE Group 6 · Computer Vision Project
+              AI-Powered Road Intelligence
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
               AI-Based Pothole Detection &amp; Road Safety Monitoring System
@@ -163,7 +163,7 @@ export default function OverviewPage() {
             <h3 className="text-sm font-semibold text-white">End-to-End Detection Pipeline</h3>
           </div>
           <span className="text-[11px] text-slate-400">
-            Aligned with Guan et al. (2025) &amp; Group 6 Severity Extension
+            Aligned with Guan et al. (2025) &amp; Depth-Assisted Severity Pipeline
           </span>
         </div>
         <div className="p-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">

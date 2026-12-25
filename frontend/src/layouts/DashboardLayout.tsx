@@ -128,8 +128,7 @@ export default function DashboardLayout() {
             </p>
           </div>
           <p className="text-[10px] text-slate-500 px-1 leading-relaxed">
-            NIT Jalandhar · CSE Group 6<br />
-            Yash (24117041) · Sachin (24117031)
+            RoadGuard AI · v2.0
           </p>
         </div>
       </aside>

@@ -140,7 +140,7 @@ export default function LandingPage() {
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-cyan-300">
               <Sparkles className="h-3.5 w-3.5" />
-              NIT Jalandhar · CSE Group 6 · Computer Vision
+              AI-Powered Road Infrastructure Intelligence
             </div>
 
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
@@ -328,7 +328,7 @@ export default function LandingPage() {
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-cyan-400" />
             <span>
-              <strong className="text-slate-200">RoadGuard AI</strong> · NIT Jalandhar CSE Group 6 (Yash 24117041 · Sachin 24117031)
+              <strong className="text-slate-200">RoadGuard AI</strong> · Intelligent Pothole Detection &amp; Road Safety Monitoring
             </span>
           </div>
           <p className="text-[11px] text-slate-500">
